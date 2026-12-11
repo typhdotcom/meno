@@ -1,5 +1,7 @@
-import Meno.Decoding
-import Meno.ResolutionCount
+module
+
+public import Meno.Decoding
+public import Meno.ResolutionCount
 
 /-! # The price of a corrected step
 
@@ -26,6 +28,8 @@ enters.
   strictly below the bound.
 * **The boundary witness** (`gaugeErrors_card_eq`): pure-gauge
   error sets attain it. -/
+
+@[expose] public section
 
 namespace Meno
 

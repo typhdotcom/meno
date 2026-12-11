@@ -1,4 +1,6 @@
-import Meno.Erasure
+module
+
+public import Meno.Erasure
 
 /-! # The erasure rate under a noise law
 
@@ -26,6 +28,8 @@ cross-entropy bound against any support-dominating subprobability
 nonnegative (`FinDist.condEntropy_nonneg`), entropy is additive on
 products (`FinDist.entropy_prod`) and subadditive along a separating
 pair of maps (`FinDist.entropy_le_map_add_map`). -/
+
+@[expose] public section
 
 namespace Meno
 

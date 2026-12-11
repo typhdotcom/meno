@@ -1,7 +1,9 @@
-import Meno.LoopKernel
-import Meno.QuadraticAction
-import Meno.SiegelPoisson
-import Meno.LatticeAction
+module
+
+public import Meno.LoopKernel
+public import Meno.QuadraticAction
+public import Meno.SiegelPoisson
+public import Meno.LatticeAction
 
 /-! # Sector Presentation: connecting categorical and quadratic layers
 
@@ -27,6 +29,8 @@ load-bearing piece that makes downstream **categorical duality**
 (`dualVia`) coherent: bare set equivalence suffices for the analytic
 identity but structural duality requires composition correspondence. -/
 
+@[expose] public section
+
 namespace Meno
 
 open scoped BigOperators
@@ -40,9 +44,9 @@ structure SectorPresentation (L : LoopKernelObj.{u}) (r : ℕ) where
   /-- Re-indexing of `End L.base` as the lattice `Fin r → ℤ`. -/
   coord : End L.base ≃ (Fin r → ℤ)
   /-- Identity maps to zero. -/
-  coord_one : coord (𝟙 L.base) = 0
+  coord_one : coord 1 = 0
   /-- Composition maps to addition. -/
-  coord_comp : ∀ g h : End L.base, coord (g ≫ h) = coord g + coord h
+  coord_comp : ∀ g h : End L.base, coord (g * h) = coord g + coord h
   /-- Gram form of the quadratic action. -/
   Q : Matrix (Fin r) (Fin r) ℝ
   Q_posDef : Q.PosDef

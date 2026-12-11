@@ -1,11 +1,15 @@
-import Meno.ZetaZeroSweep
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import Meno.ZetaZeroSweep
+public import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-! # The certificate bridge
 
 The engine's sweep of the square encloses the finite part of `Z`, `Z'` and the
 second-derivative majorant at a rational centre; the shell tails bound the rest; the
 Newton criterion turns the numbers into a zero. -/
+
+@[expose] public section
 
 namespace Meno
 

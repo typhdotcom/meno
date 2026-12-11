@@ -1,6 +1,9 @@
-import Meno.QuadraticAction
-import Mathlib.Analysis.Fourier.AddCircleMulti
-import Mathlib.Analysis.Matrix.PosDef
+module
+
+public import Meno.QuadraticAction
+public import Mathlib.Analysis.Fourier.AddCircleMulti
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.MeasureTheory.Integral.Pi
 
 /-! # Multivariate Poisson Summation and the General Siegel–Poisson Duality
 
@@ -35,6 +38,8 @@ theorem `summable_exp_neg_quadForm` live in
 `Meno/QuadraticAction.lean`: summability is derived where the structure
 is defined, and the structure carries no summability field.)
 -/
+
+@[expose] public section
 
 namespace Meno
 
@@ -387,7 +392,7 @@ theorem measurePreserving_torusMk :
   rwa [hrestr] at h
 
 /-- The full character-times-Gaussian integrand on `ℝ^d`. -/
-private noncomputable def charGauss (M : Matrix (Fin d) (Fin d) ℝ) (m : Fin d → ℤ)
+noncomputable def charGauss (M : Matrix (Fin d) (Fin d) ℝ) (m : Fin d → ℤ)
     (x : Fin d → ℝ) : ℂ :=
   mFourier (-m) (torusMk x) • (gaussian M x : ℂ)
 
@@ -1128,7 +1133,7 @@ theorem QuadraticAction.duality {r : ℕ} (A : QuadraticAction r) :
       = ↑(Real.pi ^ r / A.Q.det : ℝ) ^ ((1 : ℂ) / 2)
           * ↑(A.dual.toSectorAction.partFn) := by
     rw [tsum_mul_left, hMdet]
-    congr 1
+    refine congrArg (((Real.pi ^ r / A.Q.det : ℝ) : ℂ) ^ ((1 : ℂ) / 2) * ·) ?_
     rw [A.dual.partFn_eq, Complex.ofReal_tsum]
     refine tsum_congr (fun m => ?_)
     rw [← Complex.ofReal_exp]

@@ -1,4 +1,6 @@
-import Meno.Matter
+module
+
+public import Meno.Matter
 
 /-! # Geometric Binding: attaching faces kills matter
 
@@ -42,6 +44,8 @@ filled: `thetaMatter` dies (`theta_binding_kills`), `b₁` drops
 `exp(−1/3)` (`theta_removed_weight`) — lives in
 `Meno/ThetaBinding.lean` (this file is generic binding
 theory and imports only the matter layer). -/
+
+@[expose] public section
 
 namespace Meno
 

@@ -1,5 +1,7 @@
-import Meno.SectorAction
-import Meno.Basic
+module
+
+public import Meno.SectorAction
+public import Meno.Basic
 
 /-! # The Uniform Sector Action — Counting as Zero-Energy Pricing
 
@@ -16,6 +18,8 @@ theorem — `counting_gravity` (`Meno/InfoRatchet.lean`) instantiates
 the four complexities through `uniformAction_complexity`. This file
 supplies the zero-energy actions and the pullback finiteness that
 corollary consumes. -/
+
+@[expose] public section
 
 namespace Meno
 

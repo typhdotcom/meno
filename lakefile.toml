@@ -10,7 +10,7 @@ relaxedAutoImplicit = false
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+rev = "v4.37.0-rc1"
 
 [[lean_lib]]
 name = "Meno"

@@ -1,4 +1,6 @@
-import Meno.ZetaZeroCert
+module
+
+public import Meno.ZetaZeroCert
 
 /-! # A graph zeta vanishing past the line of absolute convergence
 
@@ -10,6 +12,8 @@ up to the sign of `p₁`. Its zeta is therefore `Γ(s)·5^s·Z_F(s)` for `Re s >
 `Z_F` (`DH.exists_zero`) is a zero of the graph zeta at `Re s ≈ 1.99`, inside the
 half-plane where the Dirichlet series converges absolutely
 (`theta112_completedZeta_zero`). A graph zeta has no Euler product. -/
+
+@[expose] public section
 
 namespace Meno
 

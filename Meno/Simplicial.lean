@@ -1,8 +1,10 @@
-import Mathlib.Order.ConditionallyCompleteLattice.Basic
-import Mathlib.Algebra.Order.Chebyshev
-import Mathlib.Tactic
-import Meno.Basic
-import Meno.InfoRatchet
+module
+
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Tactic
+public import Meno.Basic
+public import Meno.InfoRatchet
 
 /-! # The Simplicial Model
 
@@ -11,6 +13,8 @@ walks, homotopy, geodesic length, winding arithmetic on the cycle
 graph, and the discrete Hodge theory the groupoid bridge consumes.
 Binding and matter live on the spine, `Meno/Binding.lean`,
 `Meno/Matter.lean`. -/
+
+@[expose] public section
 
 namespace Simplicial
 

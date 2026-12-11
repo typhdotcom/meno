@@ -1,4 +1,6 @@
-import Meno.Symmetry
+module
+
+public import Meno.Symmetry
 
 /-! # Closure: when a coarse observation has a one-valued successor
 
@@ -35,6 +37,8 @@ class map. The face's anchors:
 What the closed step forgets is priced by the ratchet: the fiber of
 the class map is the gauge group (`card_fiber`), so recovering a
 representative costs `log |gauge|` (`recoveryCost_compression`). -/
+
+@[expose] public section
 
 namespace Meno
 

@@ -1,10 +1,12 @@
-import Meno.SiegelPoisson
-import Meno.Fluctuation
-import Mathlib.LinearAlgebra.TensorProduct.Basis
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.LinearAlgebra.Dual.Basis
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+
+public import Meno.SiegelPoisson
+public import Meno.Fluctuation
+public import Mathlib.LinearAlgebra.TensorProduct.Basis
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.LinearAlgebra.Dual.Basis
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-! # The Quadratic-Lattice Action: real positivity, charts, and the intrinsic dual
 
@@ -46,6 +48,8 @@ double dual returns the original form along the canonical reflexivity
 equivalence (`dual_dual`). The per-chart coordinate duality of the
 graph carrier (`basisGramData_duality`) is a corollary, in
 `Meno/BasisIndependence.lean`. -/
+
+@[expose] public section
 
 namespace Meno
 

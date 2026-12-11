@@ -1,7 +1,9 @@
-import Mathlib.CategoryTheory.Category.Basic
-import Mathlib.CategoryTheory.Endomorphism
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.CategoryTheory.Category.Basic
+public import Mathlib.CategoryTheory.Endomorphism
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Linarith
 
 /-! # Geodesic: Lawvere-subadditive length on a category
 
@@ -16,6 +18,8 @@ canonical winding-1 cycle has `length = n` (combinatorial walk length)
 while the harmonic energy of the same sector is `1/n`. The two are
 independent invariants connected by the geodesic/harmonic duality
 `n · (1/n) = 1`. -/
+
+@[expose] public section
 
 namespace Meno
 

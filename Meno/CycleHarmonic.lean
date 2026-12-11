@@ -1,8 +1,10 @@
-import Meno.HarmonicForm
-import Meno.Matter
-import Meno.PeriodHarmonic
-import Meno.Simplicial
-import Meno.WedgePresentation
+module
+
+public import Meno.HarmonicForm
+public import Meno.Matter
+public import Meno.PeriodHarmonic
+public import Meno.Simplicial
+public import Meno.WedgePresentation
 
 /-! # Cycle-Graph Harmonic Bridge — the flagship spine integration
 
@@ -38,6 +40,8 @@ down in Phases 1–9. If `SectorAction → QuadraticAction → HarmonicGramData`
 is the correct factorisation, the existing cycle-graph T-duality content
 factors cleanly through `scalarPartFn_duality` without bespoke analytic
 work. It does. -/
+
+@[expose] public section
 
 namespace Meno
 

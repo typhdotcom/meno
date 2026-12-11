@@ -1,10 +1,12 @@
-import Meno.LatticeZeta
-import Mathlib.Topology.MetricSpace.Contracting
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Calculus.SmoothSeries
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Summable
-import Mathlib.Order.Interval.Finset.Box
-import Mathlib.Analysis.Complex.Convex
+module
+
+public import Meno.LatticeZeta
+public import Mathlib.Topology.MetricSpace.Contracting
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Calculus.SmoothSeries
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Summable
+public import Mathlib.Order.Interval.Finset.Box
+public import Mathlib.Analysis.Complex.Convex
 
 /-! # The zero criterion
 
@@ -13,6 +15,8 @@ Epstein zeta `Z(s) = ∑_{k≠0} Q(k)^{−s}` of a coercive integral binary form
 termwise derivatives, the log-weighted majorants, the shell bounds on the tail past a
 cutoff, the cutoff split, and the criterion `Coercive.exists_zero` reducing a zero in
 a disc to three numbers. -/
+
+@[expose] public section
 
 namespace Meno
 
@@ -401,7 +405,10 @@ theorem Coercive.hasDerivAt_Z (hF : Coercive F lN lD hi) {s : ℂ} (hs : 1 < s.r
   have h1 : 1 < σ₁ := by rw [hσ₁]; linarith
   have h2 : σ₁ < s.re := by rw [hσ₁]; linarith
   have ht : IsOpen {w : ℂ | σ₁ < w.re} := isOpen_lt continuous_const Complex.continuous_re
-  refine hasDerivAt_tsum_of_isPreconnected (hF.summable_lmaj 1 h1) ht
+  change HasDerivAt (fun w => ∑' k, term F w k) (∑' k, dterm F s k) s
+  refine hasDerivAt_tsum_of_isPreconnected
+    (g := fun k w => term F w k) (g' := fun k w => dterm F w k)
+    (hF.summable_lmaj 1 h1) ht
     (convex_halfSpace_re_gt σ₁).isPreconnected (fun k w _ => hasDerivAt_term w k)
     (fun k w hw => ?_) h2 ?_ h2
   · rw [norm_dterm]
@@ -412,8 +419,7 @@ theorem Coercive.hasDerivAt_Z (hF : Coercive F lN lD hi) {s : ℂ} (hs : 1 < s.r
       have hw' : σ₁ < w.re := hw
       exact mul_le_mul_of_nonneg_left
         (Real.rpow_le_rpow_of_exponent_le hq1 (by linarith)) (pow_nonneg (Real.log_nonneg hq1) _)
-  · exact (hF.summable_maj (by linarith : 1 < s.re)).of_norm_bounded
-      (fun k => (norm_term s k).le) |>.congr fun k => rfl
+  · exact (hF.summable_maj hs).of_norm_bounded (fun k => (norm_term s k).le)
 
 /-- The second termwise derivative, `(log Q)²·Q^{−s}`. -/
 noncomputable def ddterm (F : BinForm) (s : ℂ) (k : ℤ × ℤ) : ℂ :=

@@ -1,6 +1,8 @@
-import Meno.ResolutionCount
-import Meno.Systole
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import Meno.ResolutionCount
+public import Meno.Systole
+public import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-! # Arithmetic Gravity on the Tower
 
@@ -37,6 +39,8 @@ The tower face of the obstruction program.
   incomparable pair of resolutions — neither dividing the other —
   where the four-resolution defect is strictly negative. Exactness
   is a fact about the divisibility order, not about coupling. -/
+
+@[expose] public section
 
 namespace Meno
 

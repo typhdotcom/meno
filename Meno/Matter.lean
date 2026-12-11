@@ -1,4 +1,6 @@
-import Meno.BasisIndependence
+module
+
+public import Meno.BasisIndependence
 
 /-! # Matter: nonzero cohomology classes
 
@@ -25,6 +27,8 @@ Coordinates enter only through the keystone equivalences, and
 coordinate transport is subsumed by `mass_chart` — any two bases'
 charts of the same intrinsic sector weigh the same because both
 equal the intrinsic mass. -/
+
+@[expose] public section
 
 namespace Meno
 

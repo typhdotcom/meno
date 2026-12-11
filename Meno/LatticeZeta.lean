@@ -1,7 +1,9 @@
-import Meno.BasisIndependence
-import Mathlib.NumberTheory.LSeries.AbstractFuncEq
-import Mathlib.NumberTheory.LSeries.MellinEqDirichlet
-import Mathlib.Algebra.Module.ZLattice.Summable
+module
+
+public import Meno.BasisIndependence
+public import Mathlib.NumberTheory.LSeries.AbstractFuncEq
+public import Mathlib.NumberTheory.LSeries.MellinEqDirichlet
+public import Mathlib.Algebra.Module.ZLattice.Summable
 
 /-! # The lattice zeta function
 
@@ -29,6 +31,8 @@ cohomology and homology (`IncidenceGraph.completedZeta_functional_equation`).
 The decay hypothesis is the energy gap (`exists_energy_gap`): a
 positive-definite form keeps every nonzero lattice point at energy
 at least `c > 0`, so `Z(β) − 1` decays exponentially. -/
+
+@[expose] public section
 
 namespace Meno
 

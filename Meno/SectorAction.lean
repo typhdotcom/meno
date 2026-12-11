@@ -1,9 +1,11 @@
-import Mathlib.Analysis.Normed.Ring.InfiniteSum
-import Mathlib.Topology.Algebra.InfiniteSum.Real
-import Mathlib.Topology.Algebra.InfiniteSum.Ring
-import Mathlib.Topology.Algebra.InfiniteSum.Order
-import Mathlib.Topology.Algebra.InfiniteSum.Constructions
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import Mathlib.Analysis.Normed.Ring.InfiniteSum
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+public import Mathlib.Topology.Algebra.InfiniteSum.Ring
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Mathlib.Topology.Algebra.InfiniteSum.Constructions
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-! # Sector Action: the analytic primitive
 
@@ -23,6 +25,8 @@ Two combinators are provided:
 This file is foundational: subsequent files specialise the analytic
 primitive — categorical, simplicial, harmonic, type-level — to reduce
 their content to `SectorAction` data plus algebraic structure. -/
+
+@[expose] public section
 
 namespace Meno
 

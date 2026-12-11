@@ -1,7 +1,9 @@
-import Meno.Groupoid
-import Meno.Fluctuation
-import Meno.PeriodHarmonic
-import Mathlib.Analysis.Real.Pi.Bounds
+module
+
+public import Meno.Groupoid
+public import Meno.Fluctuation
+public import Meno.PeriodHarmonic
+public import Mathlib.Analysis.Real.Pi.Bounds
 
 /-! # The Scalar Quadratic Family, Identified with the Spine
 
@@ -14,6 +16,8 @@ scalar theory: the canonical one-object quadratic family
 fluctuation–dissipation and T-duality functional equations — derived
 from the spine's bundle engine, not differentiated locally — and the
 Cauchy–Schwarz corroboration `M2_sq_lt_Z_mul_M4`. -/
+
+@[expose] public section
 
 namespace Simplicial
 
@@ -118,7 +122,7 @@ the sector action's, through the loop-kernel bridge — definitionally.
 Retained as groupoid-facing wrappers; the analytic source of truth is
 `SectorAction`. -/
 theorem GroupoidObj.gibbsMass_eq_sector (E : GroupoidObj)
-    (h_id : E.energy (𝟙 E.base) = 0) (h_nonneg : ∀ g, 0 ≤ E.energy g)
+    (h_id : E.energy 1 = 0) (h_nonneg : ∀ g, 0 ≤ E.energy g)
     (g : End E.base) :
     E.gibbsMass g
       = (E.toLoopKernelObj h_id h_nonneg).toSectorAction.gibbsMass g := rfl
@@ -258,6 +262,7 @@ theorem quadraticMeanEnergy_eq_gibbsExpect (α : ℝ) (hα : 0 < α) :
     rw [mul_div_assoc, neg_mul]
   rw [tsum_congr h_term, tsum_div_const]
   congr 1
+  exact Equiv.tsum_eq quadraticWind (fun k : ℤ => (k : ℝ) ^ 2 * Real.exp (-α * (k : ℝ) ^ 2))
 
 
 /-- **The Cauchy–Schwarz corroboration**: `M₂² < Z·M₄`
@@ -368,6 +373,7 @@ private lemma quadraticObj_gibbsVariance_expr (α : ℝ) (hα : 0 < α) :
       ring
     rw [tsum_congr h_term, tsum_div_const]
     congr 1
+    exact Equiv.tsum_eq quadraticWind (fun k : ℤ => (k : ℝ) ^ 4 * Real.exp (-α * (k : ℝ) ^ 2))
   rw [h_pow4]
 
 private lemma quadraticObj_gibbsVariance_eq_unit (α : ℝ) (hα : 0 < α) :

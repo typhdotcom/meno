@@ -1,4 +1,6 @@
-import Meno.DecodingCost
+module
+
+public import Meno.DecodingCost
 
 /-! # Correction under fully supported noise
 
@@ -31,6 +33,8 @@ Factor the syndrome through the gauge quotient `π`:
   `successProb_lt_one`): on a fully supported law the logical entropy
   is positive iff a cocycle is not exact, and then no rule is certain;
   the cylinder's radial cut witnesses both (`cylinder_gibbs_strict`). -/
+
+@[expose] public section
 
 namespace Meno
 
@@ -284,6 +288,8 @@ theorem successProb_lt_one (P : FinDist (G.E → R)) (hP : P.FullSupport)
     exact hP s
 
 end TwoComplex
+
+attribute [irreducible] TwoComplex.logicalEntropy TwoComplex.successProb
 
 /-- **THE STRICTNESS WITNESS**: on the cylinder over `ZMod 2`, every
 fully supported error law leaves positive logical entropy, and every

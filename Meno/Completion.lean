@@ -1,7 +1,9 @@
-import Meno.Binding
-import Meno.BasisIndependence
-import Meno.ResolutionCount
-import Mathlib.Tactic.TFAE
+module
+
+public import Meno.Binding
+public import Meno.BasisIndependence
+public import Meno.ResolutionCount
+public import Mathlib.Tactic.TFAE
 
 /-! # The Completion Object: the Equivalence
 
@@ -50,6 +52,8 @@ sits at the top of its layer's stack: deleting any consumed engine,
 or anything load-bearing beneath it, breaks this file. The faces
 sharpen these phenomena at their corners; the completion consumes
 the spine. -/
+
+@[expose] public section
 
 namespace Meno
 

@@ -1,5 +1,7 @@
-import Meno.Matter
-import Meno.GraphInstances
+module
+
+public import Meno.Matter
+public import Meno.GraphInstances
 
 /-! # The Systole Inequality
 
@@ -36,6 +38,8 @@ The geometry ⋈ matter face of the obstruction program.
   (`Meno/ThetaHarmonic.lean`): `theta_pairing_normSq_ge_four` and
   `theta_mass_gt_systole` — the systole bound `1/4` is strictly below
   the mass `1/3`. -/
+
+@[expose] public section
 
 namespace Meno
 

@@ -1,4 +1,6 @@
-import Meno.Record
+module
+
+public import Meno.Record
 
 /-! # Erasure: the rate a reset must pay
 
@@ -27,6 +29,8 @@ outputs at most `|cocycles| · |A'|`. The face's anchors:
 * **The price, split** (`Decoder.log_card_le_erasure_add_gauge`): for a
   closable `S`, `log |S| ≤ erasure + log |gauge|` — of an error's
   log-count, the syndrome part is erased and the rest fits the gauge. -/
+
+@[expose] public section
 
 namespace Meno
 

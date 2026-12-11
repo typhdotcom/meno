@@ -1,6 +1,8 @@
-import Meno.Binding
-import Meno.ThetaHarmonic
-import Meno.GraphInstances
+module
+
+public import Meno.Binding
+public import Meno.ThetaHarmonic
+public import Meno.GraphInstances
 
 /-! # Binding at the Theta Graph
 
@@ -11,6 +13,8 @@ spectrum loses at least the killed sector's Boltzmann weight
 `exp(−1/3)`. Split from `Meno/Binding.lean` so the
 generic binding layer does not import the concrete graphs or the
 information layer. -/
+
+@[expose] public section
 
 namespace Meno
 

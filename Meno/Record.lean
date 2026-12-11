@@ -1,4 +1,6 @@
-import Meno.DecodingGibbs
+module
+
+public import Meno.DecodingGibbs
 
 /-! # Records: correction that does not erase
 
@@ -41,6 +43,8 @@ memory states a step starts from and `A'` for those it lands in:
   `ticks_mul_log_le`): over `T` ticks the occupied memory grows by that
   factor per tick, so a finite memory supports at most
   `log |M| / log (gauge classes of S)` closed non-erasing ticks. -/
+
+@[expose] public section
 
 namespace Meno
 

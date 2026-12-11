@@ -1,9 +1,11 @@
-import Mathlib.Order.ConditionallyCompleteLattice.Basic
-import Mathlib.Algebra.Order.Monoid.Defs
-import Mathlib.Logic.Equiv.Basic
-import Mathlib.Basic.Unique
-import Mathlib.Data.Set.Image
-import Mathlib.Tactic
+module
+
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+public import Mathlib.Algebra.Order.Monoid.Defs
+public import Mathlib.Logic.Equiv.Basic
+public import Mathlib.Basic.Unique
+public import Mathlib.Data.Set.Image
+public import Mathlib.Tactic
 
 /-! # SGD — The Pullback Substrate
 
@@ -17,6 +19,8 @@ layers (`Meno/ResolutionCount.lean`, `Meno/ThetaHarmonic.lean`).
 The one gravity theorem of the program is `SectorAction.complexity_gravity`
 (`Meno/InfoRatchet.lean`); counting gravity is its zero-energy
 corollary (`counting_gravity`, same file). -/
+
+@[expose] public section
 
 namespace SGD
 

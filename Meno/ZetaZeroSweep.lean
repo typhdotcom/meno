@@ -1,5 +1,7 @@
-import Meno.ZetaZero
-import Meno.ZetaZeroEngine
+module
+
+public import Meno.ZetaZero
+public import Meno.ZetaZeroEngine
 
 /-! # The kernel sweep
 
@@ -7,6 +9,8 @@ The engine run behind the Davenport–Heilbronn certificate: the form
 `3x² − 2xy + 2y²` over the square `[−78, 78]²`, cutoff `Q ≤ 10⁴`, centre
 `2 − D0/U + i·T0/U ≈ 1.993941 + 23.019605i`, disc radius `0.03`, at
 `U = 2⁶⁴`. Checked by `decide +kernel`. -/
+
+@[expose] public section
 
 namespace Meno
 

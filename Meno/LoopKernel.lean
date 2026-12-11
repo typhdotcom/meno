@@ -1,5 +1,7 @@
-import Meno.SectorAction
-import Mathlib.CategoryTheory.Endomorphism
+module
+
+public import Meno.SectorAction
+public import Mathlib.CategoryTheory.Endomorphism
 
 /-! # Loop Kernel: categorical presentation of a sector action
 
@@ -15,6 +17,8 @@ conditions as explicit arguments — `GroupoidObj` does not carry them as
 fields, and each construction site discharges them where it builds the
 bridge (`Meno/Hodge.lean`, `Meno/Duality.lean`). -/
 
+@[expose] public section
+
 namespace Meno
 
 open CategoryTheory
@@ -28,7 +32,7 @@ structure LoopKernelObj where
   [cat : SmallCategory C]
   base : C
   energy : End base → ℝ
-  energy_id : energy (𝟙 base) = 0
+  energy_id : energy 1 = 0
   energy_nonneg : ∀ g, 0 ≤ energy g
   summable : Summable (fun g => Real.exp (-energy g))
 
@@ -43,7 +47,7 @@ structure, keep only the analytic content `(End base, energy)`. -/
 noncomputable def toSectorAction : SectorAction.{u} where
   Λ := End L.base
   E := L.energy
-  E_zero := ⟨𝟙 L.base, L.energy_id⟩
+  E_zero := ⟨1, L.energy_id⟩
   E_nonneg := L.energy_nonneg
   summable := L.summable
 

@@ -1,4 +1,6 @@
-import Meno.Symmetry
+module
+
+public import Meno.Symmetry
 
 /-! # Symmetric choice: when a representative can respect the symmetry
 
@@ -38,6 +40,8 @@ observations `Y`, and let `p : S → Y` be equivariant.
   `P` winds `n / P` times a block sum, so `n / P` must be a unit mod `q`;
   `c⁻¹` on every `(n / c)`-th edge attains the bound. At `(4, 2)` the
   price is `log 4` (`cycle_four_two_symmetricChoicePrice`). -/
+
+@[expose] public section
 
 namespace Meno
 

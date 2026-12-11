@@ -1,9 +1,11 @@
-import Meno.SectorAction
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.LinearAlgebra.Matrix.Symmetric
-import Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable
-import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
-import Mathlib.Analysis.SpecialFunctions.Gaussian.PoissonSummation
+module
+
+public import Meno.SectorAction
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.LinearAlgebra.Matrix.Symmetric
+public import Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable
+public import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.PoissonSummation
 
 /-! # Quadratic Action and Scalar Siegel–Poisson Duality
 
@@ -25,6 +27,8 @@ The general matrix Siegel–Poisson duality
 `Meno/SiegelPoisson.lean` (multidimensional Poisson summation over the
 integer lattice); the diagonal cases below are its elementary
 corroborating derivations. -/
+
+@[expose] public section
 
 namespace Meno
 

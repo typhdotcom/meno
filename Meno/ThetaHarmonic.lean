@@ -1,8 +1,10 @@
-import Meno.GraphInstances
-import Meno.Matter
-import Meno.ResolutionCount
-import Meno.Systole
-import Meno.BindingSign
+module
+
+public import Meno.GraphInstances
+public import Meno.Matter
+public import Meno.ResolutionCount
+public import Meno.Systole
+public import Meno.BindingSign
 
 /-! # The Theta Graph: the First Non-Diagonal Harmonic Gram Form
 
@@ -21,6 +23,8 @@ Gram of the basis (`basisGramData_theta_gram` ties the derived pricing
 to the literal closed form), the period Gram is its inverse
 `!![1/3, −1/6; −1/6, 1/3]`, and the sector physics (matter, mass,
 binding, resolution counts) flows through the graph-level machinery. -/
+
+@[expose] public section
 
 namespace Meno
 

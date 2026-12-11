@@ -1,5 +1,7 @@
-import Meno.QuadraticAction
-import Mathlib.Analysis.Calculus.SmoothSeries
+module
+
+public import Meno.QuadraticAction
+public import Mathlib.Analysis.Calculus.SmoothSeries
 
 /-! # Fluctuation–Dissipation at Every Rank
 
@@ -31,6 +33,8 @@ mean energy `⟨E⟩(β) = M₁/Z` (`meanEnergy`). This file proves, at
 The scalar family of `Meno/Duality.lean` is the rank-one instance;
 the intrinsic carrier consumes this engine through its cycle-basis
 chart (`Meno/BasisIndependence.lean`). -/
+
+@[expose] public section
 
 namespace Meno
 

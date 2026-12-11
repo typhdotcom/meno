@@ -1,6 +1,8 @@
-import Meno.SiegelPoisson
-import Meno.HarmonicForm
-import Meno.GraphHomology
+module
+
+public import Meno.SiegelPoisson
+public import Meno.HarmonicForm
+public import Meno.GraphHomology
 
 /-! # Period-Model Harmonic Data: the General Finite-Graph API
 
@@ -16,6 +18,8 @@ vector (all ones), chain Gram `[[n]]`, period Gram `[[1/n]]` —
 re-deriving the spine's original `1/n` through the period machinery.
 The identification with the legacy walk-based route lives in
 `Meno/CycleHarmonic.lean`. -/
+
+@[expose] public section
 
 namespace Meno
 

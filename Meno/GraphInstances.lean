@@ -1,5 +1,7 @@
-import Meno.GraphHomology
-import Meno.ThetaGraph
+module
+
+public import Meno.GraphHomology
+public import Meno.ThetaGraph
 
 /-! # Concrete Graph Topology: connectivity, Betti numbers, bases
 
@@ -22,6 +24,8 @@ only `Meno/GraphHomology.lean` and `Meno/ThetaGraph.lean`, so the
   and integral-spanning facts. Their cardinalities re-derive each
   `b₁` through `card_eq_b1` (`cycleGraph_b1'`, `thetaGraph_b1'`,
   `wedgeGraph_b1'`), corroborating the Euler computations. -/
+
+@[expose] public section
 
 namespace Meno
 

@@ -1,4 +1,6 @@
-import Meno.PeriodHarmonic
+module
+
+public import Meno.PeriodHarmonic
 
 /-! # The Intrinsic Harmonic Energy
 
@@ -29,6 +31,8 @@ This file provides:
   realizers, attained.
 * `harmonicEnergy_pos` — nonzero classes have positive energy: the
   matter inequality, intrinsic. -/
+
+@[expose] public section
 
 namespace Meno
 

@@ -1,7 +1,9 @@
-import Meno.HarmonicClass
-import Meno.LatticeAction
-import Meno.Fluctuation
-import Mathlib.LinearAlgebra.Matrix.Basis
+module
+
+public import Meno.HarmonicClass
+public import Meno.LatticeAction
+public import Meno.Fluctuation
+public import Mathlib.LinearAlgebra.Matrix.Basis
 
 /-! # Basis Independence
 
@@ -28,6 +30,8 @@ definitional:
 
 The graph-level readout: `IncidenceGraph.partFn`, with
 `basisGramData_partFn` saying every basis computes it. -/
+
+@[expose] public section
 
 namespace Meno
 

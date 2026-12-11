@@ -1,5 +1,7 @@
-import Meno.InfoRatchet
-import Mathlib.Data.ZMod.Basic
+module
+
+public import Meno.InfoRatchet
+public import Mathlib.Data.ZMod.Basic
 
 /-! # Self-Reference: the Diagonal Corner
 
@@ -29,6 +31,8 @@ incompleteness theorems.
 * **The boundary** (`log_card_eq_descriptionCost_iff`): equality
   holds **iff** the carrier is empty — the price collapses to the
   budget exactly where there is nothing to describe. -/
+
+@[expose] public section
 
 namespace Meno
 

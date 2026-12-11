@@ -1,8 +1,10 @@
-import Meno.QuadraticAction
-import Mathlib.NumberTheory.LSeries.RiemannZeta
-import Mathlib.NumberTheory.ZetaValues
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+module
+
+public import Meno.QuadraticAction
+public import Mathlib.NumberTheory.LSeries.RiemannZeta
+public import Mathlib.NumberTheory.ZetaValues
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 
 /-!
 # Riemann 1859 via the quadratic partition function
@@ -28,6 +30,8 @@ Specialization of the Mellin identity at `s = 3/2` yields Apéry's constant:
 
   `ζ(3) = (1/√π) · ∫₀^∞ (Z(α) − 1) · √α dα`.
 -/
+
+@[expose] public section
 
 namespace Meno
 

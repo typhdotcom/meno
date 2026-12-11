@@ -1,10 +1,12 @@
-import Meno.Basic
-import Meno.SectorAction
-import Meno.UniformAction
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Data.Set.Card
-import Mathlib.Basic.ENNReal.Real
+module
+
+public import Meno.Basic
+public import Meno.SectorAction
+public import Meno.UniformAction
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Data.Set.Card
+public import Mathlib.Basic.ENNReal.Real
 
 /-! # Fiber Information Cost and the Entropic Ratchet
 
@@ -42,6 +44,8 @@ This file isolates the fiber-information layer. The ratchet below is
 derived, and `simplicial_ratchet` consumes it. The
 compression-map specialization — `#sections = |G_q|^{q^{b₁}}`, tying the
 count to the keystone — lives in `Meno/ResolutionCount.lean`. -/
+
+@[expose] public section
 
 namespace Meno
 
@@ -1489,7 +1493,7 @@ theorem coarseWeight_id (A : SectorAction.{u}) (b : A.Λ) :
     fun k hk => absurd (Subtype.ext k.prop) hk
   calc A.coarseWeight (fun k => k) b
       = ∑' k : {k : A.Λ // k = b}, A.weight k.val := rfl
-    _ = A.weight b := tsum_eq_single _ h
+    _ = A.weight b := tsum_eq_single (⟨b, rfl⟩ : {k : A.Λ // k = b}) h
 
 private theorem mk_eq_mk {Λ : Type u} {E E' : Λ → ℝ}
     {h₁ : ∃ z, E z = 0} {h₂ : ∀ k, 0 ≤ E k}

@@ -1,6 +1,8 @@
-import Meno.Closure
-import Meno.Binding
-import Mathlib.InformationTheory.Hamming
+module
+
+public import Meno.Closure
+public import Meno.Binding
+public import Mathlib.InformationTheory.Hamming
 
 /-! # Decoding: the exact distance law for closed corrected steps
 
@@ -22,6 +24,8 @@ answer, leaving the **residual** `s − D(σ s)`, a cocycle.
   (`Decoder.exists_residual_not_exact`).
 * **The impossibility** (`cycle_not_decodable`): on `C_n` with no
   faces, at resolution `q > 1`, no decoder corrects a single error. -/
+
+@[expose] public section
 
 namespace Meno
 

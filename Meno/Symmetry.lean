@@ -1,5 +1,7 @@
-import Meno.ResolutionCount
-import Meno.GraphInstances
+module
+
+public import Meno.ResolutionCount
+public import Meno.GraphInstances
 
 /-! # Symmetry: the no-go for symmetric descriptions
 
@@ -35,6 +37,8 @@ The reading, stated as fact: descriptions exist and are priced;
 a description respecting the system's own symmetry can fail to exist at
 all; where it fails, every encoding breaks the symmetry — the choice of
 bit is physical. -/
+
+@[expose] public section
 
 namespace Meno
 

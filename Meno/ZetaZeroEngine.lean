@@ -1,9 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-! # Kernel interval arithmetic for the certified zero
 
@@ -14,6 +16,8 @@ carries a soundness lemma, and the transcendental enclosures (log, exp,
 cos/sin) rest on Mathlib's series identities and remainder bounds. The unit `U` is
 a parameter so that no large literal sits inside a definition the kernel unfolds
 while checking the soundness lemmas. -/
+
+@[expose] public section
 
 namespace Meno
 

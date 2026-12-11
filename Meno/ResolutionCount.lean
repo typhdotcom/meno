@@ -1,8 +1,10 @@
-import Meno.GraphHomology
-import Meno.InfoRatchet
-import Meno.UniformAction
-import Meno.BasisIndependence
-import Mathlib.Algebra.Module.ZMod
+module
+
+public import Meno.GraphHomology
+public import Meno.InfoRatchet
+public import Meno.UniformAction
+public import Meno.BasisIndependence
+public import Mathlib.Algebra.Module.ZMod
 
 /-! # Resolution Counting: the Keystone's Counting Shadows
 
@@ -32,6 +34,8 @@ through `ZMod.val`; its integer periods are divisible by `q`, say
 has zero integer periods, hence an integer potential
 (`integral_potentials`), and the correction vanishes mod `q`. Total
 unimodularity by another name: no resolution is bad. -/
+
+@[expose] public section
 
 namespace Meno
 
@@ -2001,7 +2005,7 @@ section Tower
 variable (q' : ℕ) [NeZero q']
 
 omit [NeZero q] [NeZero q'] in
-private lemma range_qsmul_le (hdvd : q ∣ q') :
+lemma range_qsmul_le (hdvd : q ∣ q') :
     LinearMap.range ((q' : ℤ) •
         (LinearMap.id :
           ((G.E → ℤ) ⧸ LinearMap.range (G.gradLin ℤ)) →ₗ[ℤ]

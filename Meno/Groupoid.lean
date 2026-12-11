@@ -1,15 +1,17 @@
-import Meno.Simplicial
-import Meno.Geodesic
-import Meno.SectorPresentation
-import Meno.CycleHarmonic
-import Meno.Systole
-import Mathlib.CategoryTheory.Groupoid
-import Mathlib.CategoryTheory.Endomorphism
-import Mathlib.CategoryTheory.Products.Basic
-import Mathlib.CategoryTheory.SingleObj
-import Mathlib.Topology.Algebra.InfiniteSum.Real
-import Mathlib.Topology.Algebra.InfiniteSum.Ring
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import Meno.Simplicial
+public import Meno.Geodesic
+public import Meno.SectorPresentation
+public import Meno.CycleHarmonic
+public import Meno.Systole
+public import Mathlib.CategoryTheory.Groupoid
+public import Mathlib.CategoryTheory.Endomorphism
+public import Mathlib.CategoryTheory.Products.Basic
+public import Mathlib.CategoryTheory.SingleObj
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+public import Mathlib.Topology.Algebra.InfiniteSum.Ring
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-! # Fundamental Groupoid and Groupoid Complexity
 
@@ -19,6 +21,8 @@ partition function over automorphisms is the groupoid's Boltzmann sum;
 its complexity theory lives on the spine, reached through
 `GroupoidObj.toLoopKernelObj`. The cycle instance factors through the
 spine presentation and recovers `partitionFn n` with its T-duality. -/
+
+@[expose] public section
 
 namespace Simplicial
 
@@ -35,7 +39,7 @@ structure SimplicialGroupoid (C : Complex V) where
   as : V
 
 /-- Composition of homotopy classes via Quot.lift. -/
-private def homotopyClassComp (C : Complex V) (u v w : V) :
+def homotopyClassComp (C : Complex V) (u v w : V) :
     HomotopyClass₂ C u v → HomotopyClass₂ C v w → HomotopyClass₂ C u w :=
   fun a b =>
     Quot.lift (fun p =>
@@ -46,7 +50,7 @@ private def homotopyClassComp (C : Complex V) (u v w : V) :
         exact Quot.sound (Homotopic₂.congr_append C hp (Homotopic₂.refl q))) a
 
 /-- Inverse of homotopy classes. -/
-private def homotopyClassInv (C : Complex V) (hsym : C.toGraph.Symmetric) (u v : V) :
+def homotopyClassInv (C : Complex V) (hsym : C.toGraph.Symmetric) (u v : V) :
     HomotopyClass₂ C u v → HomotopyClass₂ C v u :=
   Quot.lift (fun p => Quot.mk _ (p.reverse hsym))
     (fun _ _ h => Quot.sound (Homotopic₂.reverse hsym h))
@@ -104,7 +108,7 @@ theorem groupoidPartitionFn_pos
     (K : End x → ℝ)
     (hsum : Summable (fun g => Real.exp (-K g))) :
     0 < groupoidPartitionFn x K hsum := by
-  exact hsum.tsum_pos (fun g => le_of_lt (Real.exp_pos _)) (𝟙 x) (Real.exp_pos _)
+  exact hsum.tsum_pos (fun g => le_of_lt (Real.exp_pos _)) 1 (Real.exp_pos _)
 
 /-! ## Cycle Graph Instance -/
 
@@ -118,24 +122,22 @@ theorem cycleGroupoid_partitionFn_eq (n : ℕ) (hn : n ≥ 3)
     (hK : ∀ g, K g = (wind g : ℝ) ^ 2 / n) :
     groupoidPartitionFn x K hsum = partitionFn n hn := by
   unfold groupoidPartitionFn partitionFn
-  conv_lhs =>
-    rw [show (fun g => Real.exp (-K g)) =
-        (fun k : ℤ => Real.exp (-(k : ℝ) ^ 2 / ↑n)) ∘ wind from by
-      ext g; rw [Function.comp_apply, hK g]; ring_nf]
-  exact Equiv.tsum_eq wind (fun k : ℤ => Real.exp (-(k : ℝ) ^ 2 / ↑n))
+  rw [← Equiv.tsum_eq wind (fun k : ℤ => Real.exp (-(k : ℝ) ^ 2 / ↑n))]
+  refine tsum_congr fun g => ?_
+  rw [hK g, neg_div]
 
 /-- Canonical winding coordinate on cycle-loop endomorphisms,
     induced by the proved equivalence `End(x) ≃ ℤ`. -/
 noncomputable def cycleCanonicalWinding (n : ℕ) (hn : n ≥ 3)
     (x : SimplicialGroupoid (CycleGraph n hn)) :
     End x → ℤ :=
-  cycleLoopClassEquivInt n hn x.as
+  fun g => cycleLoopClassEquivInt n hn x.as g.asHom
 
 /-- Canonical cycle energy on endomorphisms: quadratic in canonical winding. -/
 noncomputable def cycleCanonicalEnergy (n : ℕ) (hn : n ≥ 3)
     (x : SimplicialGroupoid (CycleGraph n hn)) :
     End x → ℝ :=
-  cycleLoopClassHodgeEnergy n hn x.as
+  fun g => cycleLoopClassHodgeEnergy n hn x.as g.asHom
 
 /-- The canonical cycle energy is exactly winding-square over n. -/
 theorem cycleCanonicalEnergy_eq_winding_sq (n : ℕ) (hn : n ≥ 3)
@@ -143,13 +145,13 @@ theorem cycleCanonicalEnergy_eq_winding_sq (n : ℕ) (hn : n ≥ 3)
     (g : End x) :
     cycleCanonicalEnergy n hn x g = (cycleCanonicalWinding n hn x g : ℝ) ^ 2 / n := by
   simpa [cycleCanonicalEnergy, cycleCanonicalWinding] using
-    (cycleLoopClassHodgeEnergy_eq_winding_sq n hn x.as g)
+    (cycleLoopClassHodgeEnergy_eq_winding_sq n hn x.as g.asHom)
 
 /-- Summability of canonical cycle energy weights, transported along `End x ≃ ℤ`. -/
 theorem summable_cycleCanonicalEnergy (n : ℕ) (hn : n ≥ 3)
     (x : SimplicialGroupoid (CycleGraph n hn)) :
     Summable (fun g : End x => Real.exp (-(cycleCanonicalEnergy n hn x g))) := by
-  let wind : End x ≃ ℤ := cycleLoopClassEquivInt n hn x.as
+  let wind : End x ≃ ℤ := End.homEquiv.trans (cycleLoopClassEquivInt n hn x.as)
   have hsumZ : Summable (fun k : ℤ => Real.exp (-((k : ℝ) ^ 2 / ↑n))) := by
     refine (summable_partitionFn n hn).congr ?_
     intro k
@@ -169,26 +171,28 @@ theorem summable_cycleCanonicalEnergy (n : ℕ) (hn : n ≥ 3)
 /-- The canonical winding of the identity loop is zero. -/
 theorem cycleCanonicalWinding_id (n : ℕ) (hn : n ≥ 3)
     (x : SimplicialGroupoid (CycleGraph n hn)) :
-    cycleCanonicalWinding n hn x (𝟙 x) = 0 := by
+    cycleCanonicalWinding n hn x 1 = 0 := by
   show (Walk.nil x.as : Walk (CycleGraph n hn).toGraph x.as x.as).loopWinding = 0
   simp
 
 /-- The canonical winding is additive under loop composition: winding is
-a monoid morphism `(End x, ≫) → (ℤ, +)`. Reduces to `loopWinding_append`
+a monoid morphism `(End x, *) → (ℤ, +)`. Reduces to `loopWinding_append`
 through the `Quot.lift` computation rule. -/
 theorem cycleCanonicalWinding_comp (n : ℕ) (hn : n ≥ 3)
     (x : SimplicialGroupoid (CycleGraph n hn)) (g h : End x) :
-    cycleCanonicalWinding n hn x (g ≫ h) =
+    cycleCanonicalWinding n hn x (g * h) =
     cycleCanonicalWinding n hn x g + cycleCanonicalWinding n hn x h := by
+  cases g with | of g =>
+  cases h with | of h =>
   refine Quot.inductionOn g (fun p => ?_)
   refine Quot.inductionOn h (fun q => ?_)
-  show (p.append q).loopWinding = p.loopWinding + q.loopWinding
-  exact Walk.loopWinding_append p q
+  show (q.append p).loopWinding = p.loopWinding + q.loopWinding
+  rw [Walk.loopWinding_append, add_comm]
 
 /-- The canonical cycle energy vanishes on the identity loop. -/
 theorem cycleCanonicalEnergy_id (n : ℕ) (hn : n ≥ 3)
     (x : SimplicialGroupoid (CycleGraph n hn)) :
-    cycleCanonicalEnergy n hn x (𝟙 x) = 0 := by
+    cycleCanonicalEnergy n hn x 1 = 0 := by
   rw [cycleCanonicalEnergy_eq_winding_sq, cycleCanonicalWinding_id]
   simp
 
@@ -205,11 +209,11 @@ theorem cycleGroupoid_partitionFn_eq_canonical_energy (n : ℕ) (hn : n ≥ 3)
     (x : SimplicialGroupoid (CycleGraph n hn)) :
     groupoidPartitionFn x (cycleCanonicalEnergy n hn x)
       (summable_cycleCanonicalEnergy n hn x) = partitionFn n hn := by
-  let wind : End x ≃ ℤ := cycleLoopClassEquivInt n hn x.as
+  let wind : End x ≃ ℤ := End.homEquiv.trans (cycleLoopClassEquivInt n hn x.as)
   refine cycleGroupoid_partitionFn_eq n hn x (cycleCanonicalEnergy n hn x)
     (summable_cycleCanonicalEnergy n hn x) wind ?_
   intro g
-  exact cycleLoopClassHodgeEnergy_eq_winding_sq n hn x.as g
+  exact cycleLoopClassHodgeEnergy_eq_winding_sq n hn x.as g.asHom
 
 /-- Basepoint-specialized canonical bridge theorem. -/
 def cycleBaseObj (n : ℕ) (hn : n ≥ 3) : SimplicialGroupoid (CycleGraph n hn) where
@@ -249,7 +253,7 @@ ground conditions (zero identity energy, non-negative energy) is a loop
 kernel. All five data fields transfer verbatim — the bridge is pure
 repackaging, near-`rfl`. -/
 noncomputable def GroupoidObj.toLoopKernelObj (E : GroupoidObj)
-    (h_id : E.energy (𝟙 E.base) = 0)
+    (h_id : E.energy 1 = 0)
     (h_nonneg : ∀ g, 0 ≤ E.energy g) : Meno.LoopKernelObj where
   C := E.G
   base := E.base
@@ -315,16 +319,16 @@ matrix `!![1/n]`. Structural compatibility (`coord_one`, `coord_comp`)
 is winding additivity under loop composition. -/
 noncomputable def cycleSectorPresentation (n : ℕ) (hn : n ≥ 3) :
     Meno.SectorPresentation (cycleLoopKernel n hn) 1 where
-  coord := (cycleLoopClassEquivInt n hn (cycleBase n hn)).trans
-    (Equiv.funUnique (Fin 1) ℤ).symm
+  coord := End.homEquiv.trans ((cycleLoopClassEquivInt n hn (cycleBase n hn)).trans
+    (Equiv.funUnique (Fin 1) ℤ).symm)
   coord_one := by
     funext i
-    show cycleCanonicalWinding n hn (cycleBaseObj n hn) (𝟙 (cycleBaseObj n hn)) = 0
+    show cycleCanonicalWinding n hn (cycleBaseObj n hn) 1 = 0
     exact cycleCanonicalWinding_id n hn (cycleBaseObj n hn)
   coord_comp := by
     intro g h
     funext i
-    show cycleCanonicalWinding n hn (cycleBaseObj n hn) (g ≫ h)
+    show cycleCanonicalWinding n hn (cycleBaseObj n hn) (g * h)
       = cycleCanonicalWinding n hn (cycleBaseObj n hn) g
         + cycleCanonicalWinding n hn (cycleBaseObj n hn) h
     exact cycleCanonicalWinding_comp n hn (cycleBaseObj n hn) g h
@@ -457,7 +461,8 @@ noncomputable instance cycleGeodesic (n : ℕ) (hn : n ≥ 3) :
 
 /-- The canonical winding-1 loop, as a groupoid endomorphism. -/
 noncomputable def canonicalLoop (n : ℕ) (hn : n ≥ 3) :
-    End (⟨cycleBase n hn⟩ : SimplicialGroupoid (CycleGraph n hn)) :=
+    (⟨cycleBase n hn⟩ : SimplicialGroupoid (CycleGraph n hn))
+      ⟶ ⟨cycleBase n hn⟩ :=
   Quot.mk _ (cycleWalk n hn)
 
 /-- The geodesic length of the canonical

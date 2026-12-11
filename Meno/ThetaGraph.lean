@@ -1,4 +1,6 @@
-import Meno.IncidenceGraph
+module
+
+public import Meno.IncidenceGraph
 
 /-! # The Theta Graph: incidence data (topology layer)
 
@@ -15,6 +17,8 @@ these facts in `Meno/GraphInstances.lean` via
 Everything priced lives downstream: the chain Gram `!![4, 2; 2, 4]`,
 its positive-definiteness and inverse, and the priced Gram data are
 **harmonic** content and live in `Meno/ThetaHarmonic.lean`. -/
+
+@[expose] public section
 
 namespace Meno
 

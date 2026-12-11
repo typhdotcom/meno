@@ -1,4 +1,6 @@
-import Meno.Matter
+module
+
+public import Meno.Matter
 
 /-! # The Binding Sign Criterion
 
@@ -32,6 +34,8 @@ is positive (`ofCycles_interaction_fin_two`,
   rank-two law. At `b₁ = 3` the doubled triangle's first two basis
   cycles overlap positively (`⟨c₀,c₁⟩ = 1`) yet their sectors bind
   with energy `−1/4` — the third cycle screens the overlap. -/
+
+@[expose] public section
 
 namespace Meno
 

@@ -1,5 +1,7 @@
-import Meno.GraphInstances
-import Meno.Matter
+module
+
+public import Meno.GraphInstances
+public import Meno.Matter
 
 /-! # The Concrete Bases' Witnesses
 
@@ -19,6 +21,8 @@ remains here are the witnesses that consume the priced stack:
 Integral potentials, period surjectivity, spanning, and Gram
 positivity are theorems of every lattice basis
 (`Meno/GraphHomology.lean`). -/
+
+@[expose] public section
 
 namespace Meno
 

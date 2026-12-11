@@ -1,7 +1,9 @@
-import Meno.Simplicial
-import Meno.QuadraticAction
-import Mathlib.Topology.Algebra.InfiniteSum.Real
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import Meno.Simplicial
+public import Meno.QuadraticAction
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-! # The Graph Partition Function, Identified with the Spine
 
@@ -12,6 +14,8 @@ weights over winding vectors `k ∈ ℤ^{b₁}`, and it **is** the spine's
 partition function definitionally (`graphPartitionFn_eq_spine`).
 Diagonal duality is subsumed by the full Siegel–Poisson theorem,
 `Meno/SiegelPoisson.lean`. -/
+
+@[expose] public section
 
 namespace Simplicial
 
