@@ -917,7 +917,7 @@ theorem dual_prefactor_mul_one :
       = (Q.disc / Real.pi ^ Q.rank)⁻¹ := by
     rw [two_mul, pow_add]
     field_simp
-  rw [h1, ← Complex.mul_cpow_ofReal_nonneg (inv_nonneg.mpr hpos.le) hpos.le,
+  rw [h1, ← Complex.ofReal_mul_cpow (inv_nonneg.mpr hpos.le),
     ← Complex.ofReal_mul, inv_mul_cancel₀ hpos.ne', Complex.ofReal_one,
     Complex.one_cpow]
 

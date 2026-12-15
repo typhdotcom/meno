@@ -459,7 +459,7 @@ theorem exp_sq_shift_le_geo (α : ℝ) (hα : 0 < α) (k : ℕ) :
     Real.exp (-α * ((k : ℝ) + 1) ^ 2) ≤ Real.exp (-α) * Real.exp (-α) ^ k := by
   rw [show Real.exp (-α) * Real.exp (-α) ^ k
       = Real.exp (-α * ((k : ℝ) + 1)) from by
-    rw [← Real.exp_nat_mul, ← Real.exp_add]
+    rw [← Real.exp_natCast_mul, ← Real.exp_add]
     ring_nf]
   refine Real.exp_le_exp.mpr ?_
   have hk : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg k
@@ -608,8 +608,8 @@ lemma prod_cpow_half : ∀ (r : ℕ) (f : Fin r → ℝ), (∀ i, 0 ≤ f i) →
         Fin.prod_univ_castSucc (f := f),
         prod_cpow_half n (fun i => f (Fin.castSucc i)) (fun i => hf _),
         Complex.ofReal_mul,
-        Complex.mul_cpow_ofReal_nonneg
-          (Finset.prod_nonneg fun i _ => hf _) (hf _)]
+        Complex.ofReal_mul_cpow
+          (Finset.prod_nonneg fun i _ => hf _)]
 
 
 end QuadraticAction

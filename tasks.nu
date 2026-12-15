@@ -8,16 +8,17 @@ def main [] {
     print "usage: nu tasks.nu <task>"
     print ""
     print "tasks:"
-    print "  check    evaluate the flake and run its checks"
+    print "  check    run flake checks and build Lean with warnings as errors"
     print "  fmt      rewrite the tree with the flake's formatters"
     print "  deps     install the pinned droste source"
     print "  snapshot export meno to the global math store"
     print "  project NAME get or compute a stored droste projector run"
 }
 
-# Evaluate the flake and run its checks
+# Check the flake and reject Lean warnings, including those in rarely imported modules.
 def "main check" [] {
     nix flake check
+    lake build --wfail
 }
 
 # Rewrite the tree with the flake's formatters

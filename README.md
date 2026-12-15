@@ -28,7 +28,7 @@ everywhere: every duality in the tree flows through it, down to
 Riemann's functional equation ([Duality](#duality)).
 
 Everything below is a checked theorem — zero sorry, zero axiom
-declarations, `lake build` green against Lean 4.37.0-rc1 and the pinned
+declarations, `lake build --wfail` green against Lean 4.37.0-rc1 and the pinned
 Mathlib. The tree is organized into ten faces, indexed below
 ([The ten faces](#the-ten-faces)).
 
@@ -885,10 +885,10 @@ ______________________________________________________________________
 
 ## Build
 
-Requires the Lean toolchain in `lean-toolchain` and the pinned Mathlib.
+Run the flake checks and build the full library with Lean warnings treated as errors.
 
 ```bash
-lake build
+nix develop -c nu tasks.nu check
 ```
 
 ## Stored analysis

@@ -41,11 +41,11 @@ theorem exists_zero_of_newton {f f' : ℂ → ℂ} {z₀ c : ℂ} {ρ q : ℝ} (
     fun z hz => ((hasDerivAt_id z).sub ((hf z hz).div_const c)).hasDerivWithinAt
   have hTb : ∀ z ∈ closedBall z₀ ρ, ‖1 - f' z / c‖₊ ≤ q.toNNReal := by
     intro z hz
-    rw [← NNReal.coe_le_coe, coe_nnnorm, Real.coe_toNNReal q hq0]
+    rw [← NNReal.coe_le_coe, coe_nnNorm, Real.coe_toNNReal q hq0]
     rw [show (1 : ℂ) - f' z / c = -((f' z - c) / c) by field_simp; ring, norm_neg, norm_div]
     exact (div_le_iff₀ hcn).mpr (hder z hz)
   have hLip : LipschitzOnWith q.toNNReal T (closedBall z₀ ρ) :=
-    (convex_closedBall z₀ ρ).lipschitzOnWith_of_nnnorm_hasDerivWithin_le hTd hTb
+    (convex_closedBall z₀ ρ).lipschitzOnWith_of_nnNorm_hasDerivWithin_le hTd hTb
   have hmaps : Set.MapsTo T (closedBall z₀ ρ) (closedBall z₀ ρ) := by
     intro z hz
     have h1 : dist (T z) (T z₀) ≤ q * dist z z₀ := by

@@ -177,7 +177,7 @@ theorem theta112_completedZeta_eq (hb : 0 < theta112.b1) {s : ℂ} (hs : 1 < s.r
     have hqR : (0 : ℝ) < DH.F.q k := by exact_mod_cast Nat.pos_of_ne_zero hq0
     have h5 : ((DH.F.q k : ℕ) : ℂ) ^ s = (5 : ℂ) ^ s * ((((DH.F.q k : ℝ) / 5 : ℝ)) : ℂ) ^ s := by
       rw [← show (((5 : ℝ) : ℂ)) = 5 by norm_num,
-        ← Complex.mul_cpow_ofReal_nonneg (by norm_num) (by positivity)]
+        ← Complex.ofReal_mul_cpow (by norm_num : (0 : ℝ) ≤ 5)]
       congr 1
       push_cast
       ring

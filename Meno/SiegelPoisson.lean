@@ -270,7 +270,7 @@ theorem continuous_torusPeriodization {M : Matrix (Fin d) (Fin d) ℝ}
     isCompact_iff_compactSpace.mp hIcc
   set q : Set.Icc (0 : Fin d → ℝ) 1 → UnitAddTorus (Fin d) :=
     (fun p => torusMk p.val) with hq
-  have hq_cont : Continuous q := continuous_torusMk.comp continuous_subtype_val
+  have hq_cont : Continuous q := continuous_torusMk.comp continuous_subtypeVal
   have hq_surj : Function.Surjective q := by
     intro z
     obtain ⟨x, hx_mem, hx_mk⟩ := torusMk_surjOn_cube z
@@ -284,7 +284,7 @@ theorem continuous_torusPeriodization {M : Matrix (Fin d) (Fin d) ℝ}
     funext p
     exact torusPeriodization_mk M p.val
   rw [this]
-  exact (continuous_periodization hM).comp continuous_subtype_val
+  exact (continuous_periodization hM).comp continuous_subtypeVal
 
 end Torus
 
@@ -606,7 +606,7 @@ private lemma charGauss_closed (m : Fin d → ℤ) (x : Fin d → ℝ) :
     rw [Pi.neg_apply, fourier_coe_apply]
     congr 1
     push_cast
-    try ring
+    ring
   rw [Finset.prod_congr rfl (fun i _ => hfac i), ← Complex.exp_sum]
   congr 1
   rw [Complex.ofReal_sum, Finset.mul_sum]
@@ -651,7 +651,7 @@ private lemma oneDim_gaussian_fourier (v a : ℝ) (ha : 0 < a) :
             = (((-Real.pi * v ^ 2 / a : ℝ)) : ℂ) := by
           push_cast
           field_simp
-          try ring
+          ring
         rw [hbase, hexp]
 
 
@@ -817,7 +817,6 @@ theorem integral_charGauss_eq (hM : M.PosDef) (m : Fin d → ℤ) :
           refine Finset.sum_congr rfl (fun i _ => ?_)
           rw [Matrix.vecMul_diagonal]
           field_simp
-          try ring
   -- determinant via the eigenvalues
   have hdet : M.det = ∏ i, Dv i := by
     have h := IsHermitian.det_eq_prod_eigenvalues hHerm
@@ -1148,15 +1147,13 @@ theorem QuadraticAction.duality {r : ℕ} (A : QuadraticAction r) :
   -- flip the prefactor to the other side
   have ha_pos : (0 : ℝ) < A.Q.det / Real.pi ^ r :=
     div_pos hdet_pos (pow_pos Real.pi_pos r)
-  have hb_pos : (0 : ℝ) < Real.pi ^ r / A.Q.det :=
-    div_pos (pow_pos Real.pi_pos r) hdet_pos
   calc (↑(A.dual.toSectorAction.partFn) : ℂ)
       = 1 * ↑(A.dual.toSectorAction.partFn) := (one_mul _).symm
     _ = (↑(A.Q.det / Real.pi ^ r : ℝ) ^ ((1 : ℂ) / 2)
           * ↑(Real.pi ^ r / A.Q.det : ℝ) ^ ((1 : ℂ) / 2))
           * ↑(A.dual.toSectorAction.partFn) := by
         congr 1
-        rw [← Complex.mul_cpow_ofReal_nonneg ha_pos.le hb_pos.le,
+        rw [← Complex.ofReal_mul_cpow ha_pos.le,
           ← Complex.ofReal_mul,
           show (A.Q.det / Real.pi ^ r) * (Real.pi ^ r / A.Q.det) = 1 by
             field_simp,

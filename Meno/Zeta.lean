@@ -360,7 +360,7 @@ private lemma scalarPartFn_sub_one_tail_bound (α : ℝ) (hα : Real.pi ≤ α) 
       Real.exp (-α * ((k:ℝ) + 1)^2) ≤ Real.exp (-α) * Real.exp (-α) ^ k := by
     intro k
     have hpow : Real.exp (-α) ^ k = Real.exp (-α * (k : ℝ)) := by
-      rw [← Real.exp_nat_mul]; ring_nf
+      rw [← Real.exp_natCast_mul]; ring_nf
     rw [hpow, ← Real.exp_add]
     apply Real.exp_le_exp.mpr
     have hrewrite : -α + -α * (k : ℝ) = -α * ((k : ℝ) + 1) := by ring
