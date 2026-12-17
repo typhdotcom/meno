@@ -14,6 +14,7 @@ rev = "v4.37.0-rc1"
 
 [[lean_lib]]
 name = "Meno"
+moreLeanArgs = ["-DwarningAsError=true"]
 
 [[lean_lib]]
 name = "Headlines"
