@@ -1,0 +1,32 @@
+version: "v0.3"
+project:
+  name: "meno"
+  title: "Structural Geometrodynamics in Lean 4"
+  url: "https://github.com/typhdotcom/meno"
+  license: "Apache-2.0"
+  authors: []
+sources:
+  - kind: "original"
+    title: "Meno Lean 4 development"
+    location: "https://github.com/typhdotcom/meno"
+status:
+  level: "verified"
+  comparator: true
+  sorry_free: true
+  custom_axioms: false
+automation:
+  challenge_file: "comparator/Challenge.lean"
+  solution_file: "comparator/Solution.lean"
+  challenge_module: "comparator.Challenge"
+  solution_module: "comparator.Solution"
+  headlines:
+    - name: "Headline.siegel_poisson_and_riemann_mellin"
+      summary: "Full-generality Siegel-Poisson duality, the Mellin transform to Riemann zeta, and Apery's spectral integral."
+    - name: "Headline.covariance_gravity_and_cumulant_kl"
+      summary: "Cumulant KL identity, Gibbs-Jensen bound, covariance gravity law, and zero-covariance exactness boundary."
+    - name: "Headline.symmetric_choice_and_self_reference"
+      summary: "Equivariant-section law, stabilizer-orbit Shannon entropy floor, and diagonal no-self-enumeration with priced predicate shortfall."
+    - name: "Headline.decoding_distance_and_newton_zero"
+      summary: "Exact 2-complex decoding distance law and complex Newton contraction zero certificate."
+review:
+  checked_by: "comparator + nanoda"

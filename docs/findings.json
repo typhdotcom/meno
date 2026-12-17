@@ -1,0 +1,150 @@
+{
+  "digest": "c9fb17c3741e0ed735b5c09f1d91ae8cd52fac059f2b84dd7b7f9104f8c9f7ef",
+  "findings": {
+    "binding_and_sign": {
+      "kind": "theorem",
+      "evidence": {
+        "Meno.IncidenceGraph.binding_attractive_iff": "Meno/BindingSign.lean",
+        "Meno.TwoComplex.attach_partFn_lt": "Meno/Binding.lean",
+        "Meno.TwoComplex.binding_kills_matter": "Meno/Binding.lean",
+        "Meno.TwoComplex.partFn_add_killed": "Meno/Binding.lean",
+        "Meno.TwoComplex.restrict_injective": "Meno/Binding.lean",
+        "Meno.exists_overlap_pos_binding_neg": "Meno/BindingSign.lean",
+        "Meno.theta_binding_attractive_class": "Meno/ThetaHarmonic.lean",
+        "Meno.wedge_binding_zero": "Meno/BindingSign.lean"
+      },
+      "uses": ["topology_matter_and_geometry"],
+      "direct": [],
+      "page": "docs/topology-matter-and-binding.md"
+    },
+    "completion_dichotomy": {
+      "kind": "theorem",
+      "evidence": {
+        "Meno.IncidenceGraph.classSectorAction_gibbsVariance_energy_pos": "Meno/BasisIndependence.lean",
+        "Meno.IncidenceGraph.one_lt_classPartFn": "Meno/Binding.lean",
+        "Meno.IncidenceGraph.residueDefect_pos": "Meno/ResolutionCount.lean",
+        "Meno.IncidenceGraph.sectionCost_h1TowerMap": "Meno/ResolutionCount.lean",
+        "Meno.exists_matter": "Meno/Matter.lean",
+        "Meno.meno_dichotomy": "Meno/Completion.lean",
+        "Meno.meno_tfae": "Meno/Completion.lean"
+      },
+      "uses": ["gravity_time_and_currency", "topology_matter_and_geometry"],
+      "direct": ["topology_matter_and_geometry"],
+      "page": "docs/correction-and-erasure.md"
+    },
+    "correction_and_erasure": {
+      "kind": "theorem",
+      "evidence": {
+        "Headline.decoding_distance_and_newton_zero": "comparator/Solution.lean",
+        "Meno.TwoComplex.Decoder.condEntropy_reset_le": "Meno/ErasureGibbs.lean",
+        "Meno.TwoComplex.Decoder.recoveryCost_le_resolution": "Meno/DecodingCost.lean",
+        "Meno.TwoComplex.decodable_iff": "Meno/Decoding.lean",
+        "Meno.TwoComplex.entropy_split": "Meno/DecodingGibbs.lean",
+        "Meno.TwoComplex.logicalEntropy_pos_iff": "Meno/DecodingGibbs.lean",
+        "Meno.TwoComplex.record_hidden_bound": "Meno/Record.lean",
+        "Meno.TwoComplex.successProb_le_ml": "Meno/DecodingGibbs.lean",
+        "Meno.TwoComplex.sum_condEntropy_ge": "Meno/ErasureGibbs.lean",
+        "Meno.TwoComplex.sum_erasure_ge": "Meno/Erasure.lean",
+        "Meno.TwoComplex.ticks_mul_log_le": "Meno/Record.lean",
+        "Meno.cycle_not_decodable": "Meno/Decoding.lean",
+        "Meno.cylinder_decodable_one": "Meno/Decoding.lean",
+        "Meno.cylinder_not_decodable_two": "Meno/Decoding.lean",
+        "Meno.noisyStep_closed_iff": "Meno/Closure.lean"
+      },
+      "uses": ["binding_and_sign", "gravity_time_and_currency"],
+      "direct": ["davenport_heilbronn_zero"],
+      "page": "docs/correction-and-erasure.md"
+    },
+    "davenport_heilbronn_zero": {
+      "kind": "theorem",
+      "evidence": {
+        "Meno.DH.exists_zero": "Meno/ZetaZeroCert.lean",
+        "Meno.Engine.boxAcc_holds": "Meno/ZetaZeroEngine.lean",
+        "Meno.Engine.exists_zero_of_acc": "Meno/ZetaZeroCert.lean",
+        "Meno.Epstein.Coercive.exists_zero": "Meno/ZetaZero.lean",
+        "Meno.exists_zero_of_newton": "Meno/ZetaZero.lean",
+        "Meno.theta112_completedZeta_eq": "Meno/GraphZetaZero.lean",
+        "Meno.theta112_completedZeta_zero": "Meno/GraphZetaZero.lean"
+      },
+      "uses": ["duality_and_zeta"],
+      "direct": [],
+      "page": "docs/duality-and-zeta.md"
+    },
+    "duality_and_zeta": {
+      "kind": "theorem",
+      "evidence": {
+        "Headline.siegel_poisson_and_riemann_mellin": "comparator/Solution.lean",
+        "Meno.IncidenceGraph.completedZeta_functional_equation": "Meno/LatticeZeta.lean",
+        "Meno.IncidenceGraph.cycle_harmonic_duality": "Meno/BasisIndependence.lean",
+        "Meno.QuadLatticeAction.completedZeta_functional_equation": "Meno/LatticeZeta.lean",
+        "Meno.QuadLatticeAction.duality": "Meno/LatticeAction.lean",
+        "Meno.QuadLatticeAction.meanEnergy_T_dual": "Meno/LatticeAction.lean",
+        "Meno.QuadraticAction.duality_real": "Meno/SiegelPoisson.lean",
+        "Meno.meno_mellin": "Meno/Zeta.lean",
+        "Meno.meno_zeta_functional_equation_real": "Meno/Zeta.lean",
+        "Meno.riemannZeta_three_eq_meno_spectral_integral": "Meno/Zeta.lean"
+      },
+      "uses": [],
+      "direct": [],
+      "page": "docs/duality-and-zeta.md"
+    },
+    "gravity_time_and_currency": {
+      "kind": "theorem",
+      "evidence": {
+        "Headline.covariance_gravity_and_cumulant_kl": "comparator/Solution.lean",
+        "Meno.IncidenceGraph.h1ReductionCRT": "Meno/TowerGravity.lean",
+        "Meno.IncidenceGraph.residue_gravity_crossRatio": "Meno/TowerGravity.lean",
+        "Meno.SectorAction.cgf_sub_gibbsExpect_eq_relativeEntropy": "Meno/InfoRatchet.lean",
+        "Meno.SectorAction.complexity_gravity": "Meno/InfoRatchet.lean",
+        "Meno.SectorAction.gibbsExpect_le_cgf": "Meno/InfoRatchet.lean",
+        "Meno.SectorAction.gravityDefect_nonneg_of_comonotone": "Meno/InfoRatchet.lean",
+        "Meno.SectorAction.gravity_defect": "Meno/InfoRatchet.lean",
+        "Meno.SectorAction.gravity_defect_eq_zero_iff": "Meno/InfoRatchet.lean",
+        "Meno.SectorAction.lift_complexity_ge_gibbs_log_rate": "Meno/InfoRatchet.lean",
+        "Meno.counting_gravity": "Meno/InfoRatchet.lean",
+        "Meno.cycle3_crossRatio_neg": "Meno/TowerGravity.lean",
+        "Meno.exists_gravity_defect_neg": "Meno/InfoRatchet.lean",
+        "Meno.sectionCost_eq_sum_log_fiberCount": "Meno/InfoRatchet.lean"
+      },
+      "uses": ["duality_and_zeta", "topology_matter_and_geometry"],
+      "direct": [],
+      "page": "docs/gravity-time-and-currency.md"
+    },
+    "symmetry_and_self_reference": {
+      "kind": "theorem",
+      "evidence": {
+        "Headline.symmetric_choice_and_self_reference": "comparator/Solution.lean",
+        "Meno.cycle_equivariant_section_iff": "Meno/Symmetry.lean",
+        "Meno.cycle_no_invariant_representative": "Meno/Symmetry.lean",
+        "Meno.cycle_symmetricChoicePrice_eq": "Meno/SymmetricChoice.lean",
+        "Meno.descriptionCost_split": "Meno/Diagonal.lean",
+        "Meno.exists_equivariant_section_iff": "Meno/SymmetricChoice.lean",
+        "Meno.log_card_lt_descriptionCost": "Meno/Diagonal.lean",
+        "Meno.no_self_enumeration": "Meno/Diagonal.lean",
+        "Meno.symmetricChoicePrice_le_entropy_add_asymmetry": "Meno/SymmetricChoice.lean",
+        "Meno.symmetricChoicePrice_le_shannonEntropy": "Meno/SymmetricChoice.lean"
+      },
+      "uses": ["gravity_time_and_currency"],
+      "direct": [],
+      "page": "docs/symmetry-and-self-reference.md"
+    },
+    "topology_matter_and_geometry": {
+      "kind": "theorem",
+      "evidence": {
+        "Meno.IncidenceGraph.b1_eq": "Meno/GraphHomology.lean",
+        "Meno.IncidenceGraph.cycleBasis": "Meno/GraphHomology.lean",
+        "Meno.IncidenceGraph.dualNorm_combination_eq_iff": "Meno/Systole.lean",
+        "Meno.IncidenceGraph.exists_unimodular_relating": "Meno/BasisIndependence.lean",
+        "Meno.IncidenceGraph.pairing_sq_le_energy_mul_normSq": "Meno/Systole.lean",
+        "Meno.MatterSector.mass_pos": "Meno/Matter.lean",
+        "Meno.MatterSector.mass_systole": "Meno/Systole.lean",
+        "Meno.MatterSector.not_gradient": "Meno/Matter.lean",
+        "Meno.cycle_systole_equality": "Meno/Systole.lean",
+        "Meno.theta_mass_gt_systole": "Meno/ThetaHarmonic.lean"
+      },
+      "uses": [],
+      "direct": [],
+      "page": "docs/topology-matter-and-binding.md"
+    }
+  }
+}

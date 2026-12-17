@@ -1,0 +1,6 @@
+import comparator.Solution
+
+#print axioms Headline.siegel_poisson_and_riemann_mellin
+#print axioms Headline.covariance_gravity_and_cumulant_kl
+#print axioms Headline.symmetric_choice_and_self_reference
+#print axioms Headline.decoding_distance_and_newton_zero
