@@ -1,8 +1,8 @@
 # Error Correction, Erasure, and the Completion Dichotomy
 
-This guide covers error correction, decoding distance, memory and Landauer-style erasure bounds on 2-complexes (`G10`), and the six-way completion dichotomy (`meno_tfae`, `G7`) equating nontrivial cycle topology (`b₁ > 0`) with matter, spectral excess, energy variance, residue defect, and tower section cost.
+This guide covers error correction, decoding distance, memory and Landauer-style erasure bounds on 2-complexes, and the six-way completion dichotomy (`meno_tfae`) equating nontrivial cycle topology (`b₁ > 0`) with matter, spectral excess, energy variance, residue defect, and tower section cost.
 
-## Closure, Decoding, Records, and Erasure (G10)
+## Closure, Decoding, Records, and Erasure
 
 <!-- finding:correction_and_erasure -->
 
@@ -16,10 +16,10 @@ least `H(σ_* Q)` per tick (attained by any decoder's reset).
 
 <!-- /finding -->
 
-G10 characterizes when a coarse observation keeps a one-valued successor under noise and prices what maintaining it costs across seven modules:
+This section characterizes when a coarse observation keeps a one-valued successor under noise and prices what maintaining it costs across seven modules:
 
 - **Closure ([`Meno/Closure.lean`](../Meno/Closure.lean)).** A noisy linear step descends to a one-valued quotient map iff the dynamics preserve gauge and every error is pure gauge ([`noisyStep_closed_iff`](../Meno/Closure.lean#L115-L117 "lean:Meno.noisyStep_closed_iff")). On a cycle graph at `q > 1`, single-edge error breaks closure (`cycle_edgeNoise_not_closed`), whereas on a single bridge edge it stays closed (`bridge_edgeNoise_closed`).
-- **Decoding distance law ([`Meno/Decoding.lean`](../Meno/Decoding.lean)).** On a `TwoComplex`, attached faces supply a syndrome `σ`. Some decoder keeps the corrected step closed on classes under every error of Hamming weight `≤ t` iff every non-exact cocycle has weight `> 2t` ([`TwoComplex.decodable_iff`](../Meno/Decoding.lean#L229-L234 "lean:Meno.TwoComplex.decodable_iff")). Bare cycles correct no single errors ([`cycle_not_decodable`](../Meno/Decoding.lean#L260-L265 "lean:Meno.cycle_not_decodable")), while the `C₃ × P₃` cylinder over `ZMod 2` has exact distance 3 ([`cylinder_decodable_one`](../Meno/Decoding.lean#L354-L359 "lean:Meno.cylinder_decodable_one"), [`cylinder_not_decodable_two`](../Meno/Decoding.lean#L393-L398 "lean:Meno.cylinder_not_decodable_two")). The distance law (together with the complex Newton zero certificate) is independently verified via [`Headline.decoding_distance_and_newton_zero`](../comparator/Solution.lean#L180-L197 "lean:Headline.decoding_distance_and_newton_zero").
+- **Decoding distance law ([`Meno/Decoding.lean`](../Meno/Decoding.lean)).** On a `TwoComplex`, attached faces supply a syndrome `σ`. Some decoder keeps the corrected step closed on classes under every error of Hamming weight `≤ t` iff every non-exact cocycle has weight `> 2t` ([`TwoComplex.decodable_iff`](../Meno/Decoding.lean#L229-L234 "lean:Meno.TwoComplex.decodable_iff")). Bare cycles correct no single errors ([`cycle_not_decodable`](../Meno/Decoding.lean#L260-L265 "lean:Meno.cycle_not_decodable")), while the `C₃ × P₃` cylinder over `ZMod 2` has exact distance 3 ([`cylinder_decodable_one`](../Meno/Decoding.lean#L354-L359 "lean:Meno.cylinder_decodable_one"), [`cylinder_not_decodable_two`](../Meno/Decoding.lean#L393-L398 "lean:Meno.cylinder_not_decodable_two")). The distance law (together with the complex Newton zero certificate) is independently verified via [`Headline.decoding_distance_and_newton_zero`](../comparator/Solution.lean#L274-L291 "lean:Headline.decoding_distance_and_newton_zero").
 - **Capacity and price ([`Meno/DecodingCost.lean`](../Meno/DecodingCost.lean)).** For a closable error set `S`, recovery cost is bounded by `log |σ S| + (|E| − b₁) log q` ([`TwoComplex.Decoder.recoveryCost_le_resolution`](../Meno/DecodingCost.lean#L215-L223 "lean:Meno.TwoComplex.Decoder.recoveryCost_le_resolution")), with equality iff `S` is gauge-saturated (`TwoComplex.card_eq_iff_saturated`).
 - **Noisy decoding and ML optimality ([`Meno/DecodingGibbs.lean`](../Meno/DecodingGibbs.lean)).** Under a noise law `P`, error entropy splits three ways: `H(P) = H(σ_* P) + H(π_* P | σ̄) + H(P | π)` ([`TwoComplex.entropy_split`](../Meno/DecodingGibbs.lean#L96-L98 "lean:Meno.TwoComplex.entropy_split")). Maximum-likelihood decoding is optimal ([`TwoComplex.successProb_le_ml`](../Meno/DecodingGibbs.lean#L175-L177 "lean:Meno.TwoComplex.successProb_le_ml")), and under any fully supported law, logical entropy is strictly positive (forcing positive failure probability for every rule) iff some cocycle is not exact ([`TwoComplex.logicalEntropy_pos_iff`](../Meno/DecodingGibbs.lean#L245-L247 "lean:Meno.TwoComplex.logicalEntropy_pos_iff")).
 - **Records and memory exhaustion ([`Meno/Record.lean`](../Meno/Record.lean)).** A closed non-erasing step must write at least as many hidden records as `S` meets gauge classes ([`TwoComplex.record_hidden_bound`](../Meno/Record.lean#L151-L156 "lean:Meno.TwoComplex.record_hidden_bound")); visible memory tolerates only pure gauge (`TwoComplex.record_visible_closed`); and over `T` ticks, finite memory `M` runs out at `T · log(gauge classes of S) ≤ log |M|` ([`TwoComplex.ticks_mul_log_le`](../Meno/Record.lean#L265-L274 "lean:Meno.TwoComplex.ticks_mul_log_le")).
@@ -29,7 +29,7 @@ G10 characterizes when a coarse observation keeps a one-valued successor under n
 
 `scripts/threshold.py` runs an unformalized Monte Carlo / row-transfer-matrix estimate of logical entropy and ML failure on the `L × L` torus (`H¹ = (ℤ/2)²`) under i.i.d. edge flips at rate `p` (verified against full enumeration at `L = 3`). Across `L = 4…8`, logical-entropy curves cross near `p ≈ 0.104–0.109` and same-parity ML failure curves cross near `p ≈ 0.104–0.116`. This scaling estimate is numerical evidence only, not a Lean theorem.
 
-## The Six-Way Completion Dichotomy (G7)
+## The Six-Way Completion Dichotomy
 
 <!-- finding:completion_dichotomy -->
 

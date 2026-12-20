@@ -1,6 +1,16 @@
 name = "meno"
 version = "0.2.2"
-keywords = ["math"]
+keywords = [
+  "math",
+  "spectral-theory",
+  "graph-cohomology",
+  "zeta-functions",
+  "error-correction",
+]
+homepage = "https://github.com/typhdotcom/meno"
+description = "Sector lattices, Siegel-Poisson duality, graph cohomology, and 2-complex error correction in Lean 4"
+license = "Apache-2.0"
+licenseFiles = ["LICENSE"]
 defaultTargets = ["Meno"]
 
 [leanOptions]

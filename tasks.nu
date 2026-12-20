@@ -15,7 +15,8 @@ def "main axioms" [] {
 # Check the flake, reject Lean warnings, and audit headline axioms.
 def "main check" [] {
     nix flake check
-    lake build --wfail
+    lake build Meno comparator.Solution --wfail
+    lake build comparator.Challenge
     main axioms
 }
 

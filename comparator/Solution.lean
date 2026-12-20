@@ -1,12 +1,3 @@
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Data.ZMod.Basic
-import Mathlib.GroupTheory.GroupAction.Basic
-import Mathlib.InformationTheory.Hamming
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.NumberTheory.LSeries.RiemannZeta
-import Mathlib.Topology.MetricSpace.Basic
 import Meno
 
 namespace Headline
@@ -37,6 +28,89 @@ theorem siegel_poisson_and_riemann_mellin :
   · intro s hs
     exact Meno.menoMellin_cast_eq_riemannZeta_real hs
   · exact Meno.riemannZeta_three_eq_meno_spectral_integral
+
+theorem davenport_heilbronn_zero :
+    ∃ s : ℂ, 196 / 100 < s.re ∧ |s.im - 230196 / 10000| < 31 / 1000 ∧
+      ∑' k : ℤ × ℤ,
+        (if (3 * k.1 ^ 2 - 2 * k.1 * k.2 + 2 * k.2 ^ 2).toNat = 0 then (0 : ℂ)
+         else (((3 * k.1 ^ 2 - 2 * k.1 * k.2 + 2 * k.2 ^ 2).toNat : ℕ) : ℂ) ^ (-s)) = 0 := by
+  obtain ⟨z, hz, hZ⟩ := Meno.DH.exists_zero
+  have hd : ‖z - Meno.Engine.centre Meno.DH.P‖ ≤ ((Meno.DH.P.Dm : ℝ) - Meno.DH.P.D0) / Meno.DH.U :=
+    mem_closedBall_iff_norm.mp hz
+  have hre := abs_le.mp ((Complex.abs_re_le_norm _).trans hd)
+  have him := abs_le.mp ((Complex.abs_im_le_norm _).trans hd)
+  simp only [Complex.sub_re, Complex.sub_im, Meno.Engine.centre, Meno.DH.P, Meno.DH.U] at hre him
+  norm_num at hre him
+  refine ⟨z, by linarith, abs_lt.mpr ⟨by linarith, by linarith⟩, ?_⟩
+  have hq : ∀ k : ℤ × ℤ, Meno.DH.F.q k = (3 * k.1 ^ 2 - 2 * k.1 * k.2 + 2 * k.2 ^ 2).toNat := by
+    intro k
+    simp only [Meno.Epstein.BinForm.q, Meno.Epstein.BinForm.val, Meno.DH.F]
+    ring_nf
+  simpa only [Meno.Epstein.Z, Meno.Epstein.term, hq] using hZ
+
+theorem graph_harmonic_energy_and_systole :
+    ∀ {V E : Type} [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E]
+      (src tgt : E → V) (τ : E → ℤ),
+      let S : Set ℝ :=
+        {val : ℝ | ∃ φ : V → ℝ,
+          val = ∑ e : E, ((τ e : ℝ) + (φ (tgt e) - φ (src e))) ^ 2}
+      ∃ E₀ : ℝ, IsLeast S E₀ ∧
+        (0 < E₀ ↔ ¬ ∃ ψ : V → ℤ, ∀ e : E, τ e = ψ (tgt e) - ψ (src e)) ∧
+        (∀ c : E → ℤ,
+          (∀ v : V, ∑ e : E,
+            ((if tgt e = v then (1 : ℤ) else 0) - (if src e = v then (1 : ℤ) else 0)) * c e = 0) →
+          (∑ e : E, (τ e : ℝ) * (c e : ℝ)) ^ 2 ≤ E₀ * ∑ e : E, (c e : ℝ) ^ 2) := by
+  intro V E _ _ _ _ src tgt τ
+  let G : Meno.IncidenceGraph := { V := V, E := E, src := src, tgt := tgt }
+  let κ : (G.E → ℤ) ⧸ LinearMap.range (G.gradLin ℤ) := Submodule.Quotient.mk τ
+  refine ⟨G.harmonicEnergy κ, ?_, ?_, ?_⟩
+  · have hleast := G.isLeast_gradShift G.cycleBasis τ
+    rw [G.energy_eq_harmonicEnergy G.cycleBasis τ] at hleast
+    have hset :
+        {val : ℝ | ∃ ω : G.E → ℝ,
+            (∃ f : G.V → ℝ, ω = (fun e => ((τ e : ℤ) : ℝ)) + G.grad f) ∧ val = ω ⬝ᵥ ω}
+        = {val : ℝ | ∃ φ : V → ℝ,
+            val = ∑ e : E, ((τ e : ℝ) + (φ (tgt e) - φ (src e))) ^ 2} := by
+      ext val
+      constructor
+      · rintro ⟨ω, ⟨φ, rfl⟩, rfl⟩
+        refine ⟨φ, ?_⟩
+        show ∑ e, (((τ e : ℤ) : ℝ) + (φ (tgt e) - φ (src e))) *
+            (((τ e : ℤ) : ℝ) + (φ (tgt e) - φ (src e))) = _
+        exact Finset.sum_congr rfl fun e _ => (sq _).symm
+      · rintro ⟨φ, rfl⟩
+        refine ⟨(fun e => ((τ e : ℤ) : ℝ)) + G.grad φ, ⟨φ, rfl⟩, ?_⟩
+        show _ = ∑ e, (((τ e : ℤ) : ℝ) + (φ (tgt e) - φ (src e))) *
+            (((τ e : ℤ) : ℝ) + (φ (tgt e) - φ (src e)))
+        exact Finset.sum_congr rfl fun e _ => sq _
+    rw [hset] at hleast
+    exact hleast
+  · constructor
+    · intro hpos ⟨ψ, hψ⟩
+      have hκ0 : κ = 0 := by
+        rw [Submodule.Quotient.mk_eq_zero]
+        exact ⟨ψ, funext fun e => (hψ e).symm⟩
+      rw [hκ0, G.harmonicEnergy_zero] at hpos
+      exact lt_irrefl _ hpos
+    · intro hng
+      apply G.harmonicEnergy_pos
+      intro hκ0
+      rw [Submodule.Quotient.mk_eq_zero] at hκ0
+      obtain ⟨ψ, hψ⟩ := hκ0
+      exact hng ⟨ψ, fun e => (congrFun hψ e).symm⟩
+  · intro c hc
+    have hmem : c ∈ G.cycleLattice := G.mem_cycleLattice.mpr hc
+    have hsys := G.pairing_sq_le_energy_mul_normSq κ ⟨c, hmem⟩
+    have hpair : ((G.cyclePairing ⟨c, hmem⟩ κ : ℤ) : ℝ) = ∑ e : E, (τ e : ℝ) * (c e : ℝ) := by
+      rw [G.cyclePairing_mk]
+      show ((∑ e : E, τ e * c e : ℤ) : ℝ) = _
+      push_cast
+      rfl
+    have hnorm :
+        ((fun e => ((c e : ℤ) : ℝ)) ⬝ᵥ (fun e => ((c e : ℤ) : ℝ))) = ∑ e : E, (c e : ℝ) ^ 2 := by
+      show ∑ e : E, (c e : ℝ) * (c e : ℝ) = _
+      exact Finset.sum_congr rfl fun e _ => (sq _).symm
+    rwa [hpair, hnorm] at hsys
 
 open Classical in
 theorem covariance_gravity_and_cumulant_kl :
@@ -155,10 +229,20 @@ theorem symmetric_choice_and_self_reference :
       Real.log (sInf {k : ℕ | ∃ x : S, p x = y ∧
           k = (Finset.univ.filter fun z : S => ∃ g ∈ stabilizer Γ y, g • x = z).card} : ℕ)
         ≤ -∑ x : S, μ x * Real.log (μ x)) ∧
+    (∀ (Γ : Type) {S Y : Type} [Group Γ] [MulAction Γ S] [MulAction Γ Y]
+      [Fintype S] (p : S → Y), (∀ (g : Γ) x, p (g • x) = g • p x) →
+      ∀ (y : Y) (μ : S → ℝ),
+      (∀ x, 0 ≤ μ x) → (∑ x, μ x = 1) → (∀ x, μ x ≠ 0 → p x = y) →
+      let orb : S → Finset S := fun x =>
+        Finset.univ.filter fun z : S => ∃ g ∈ stabilizer Γ y, g • x = z
+      let avg : S → ℝ := fun x => (∑ z ∈ orb x, μ z) / (orb x).card
+      let H : (S → ℝ) → ℝ := fun ν => -∑ x : S, ν x * Real.log (ν x)
+      Real.log (sInf {k : ℕ | ∃ x : S, p x = y ∧ k = (orb x).card} : ℕ)
+        ≤ H μ + (H avg - H μ)) ∧
     (∀ (A : Type), ¬ ∃ e : A → (A → ZMod 2), Function.Surjective e) ∧
     (∀ (A : Type) [Fintype A] [Nonempty A],
       Real.log (Nat.card A) < Real.log (Nat.card (A → ZMod 2))) := by
-  refine ⟨?_, ?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro Γ S Y _ _ _ p hp
     exact Meno.exists_equivariant_section_iff Γ p hp
   · intro Γ S Y _ _ _ _ p y μ hnn hsum hsupp hinv
@@ -171,6 +255,16 @@ theorem symmetric_choice_and_self_reference :
       ext k
       simp only [Set.mem_ofPred_eq, Meno.stabOrbit, eq_comm]
     simpa only [Meno.symmetricChoicePrice, Meno.orbitFloor, Meno.shannonEntropy, hset] using h
+  · intro Γ S Y _ _ _ _ p hp y μ hnn hsum hsupp
+    have h := Meno.symmetricChoicePrice_le_entropy_add_asymmetry (Γ := Γ) hp hnn hsum hsupp
+    have hset :
+        {k : ℕ | ∃ x : S, p x = y ∧
+          k = (Finset.univ.filter fun z : S => ∃ g ∈ stabilizer Γ y, g • x = z).card}
+        = {k : ℕ | ∃ x : S, p x = y ∧ (Meno.stabOrbit Γ y x).card = k} := by
+      ext k
+      simp only [Set.mem_ofPred_eq, Meno.stabOrbit, eq_comm]
+    simpa only [Meno.symmetricChoicePrice, Meno.orbitFloor, Meno.asymmetry,
+      Meno.symmetrize, Meno.shannonEntropy, Meno.stabOrbit, hset] using h
   · intro A
     exact Meno.no_self_enumeration A
   · intro A _ _

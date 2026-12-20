@@ -32,8 +32,7 @@ observations `Y`, and let `p : S → Y` be equivariant.
   never exceeds the recovery cost `log |p⁻¹{y}|` of the coding theorem.
 * **The strictness witness** (`cycle_symmetricChoicePrice_pos`): on
   `C_n` at resolution `q` with `1 < gcd n q`, under the rotation's
-  `ℤ`-action, the winding-one class has positive price — G4 read as a
-  price.
+  `ℤ`-action, the winding-one class has positive price.
 * **The cycle's price, exactly** (`cycle_symmetricChoicePrice_eq`): it is
   `log (n / coprimePart n q)`, where `coprimePart n q` is the largest
   divisor of `n` coprime to `q`. A winding-one cochain of minimal period
@@ -480,7 +479,7 @@ theorem asymmetry_dirac [DecidableEq S] (y : Y) (x : S) :
 
 end General
 
-/-! ## The cycle: G4 as a price -/
+/-! ## The cycle: symmetric choice price on `C_n` -/
 
 section Cycle
 

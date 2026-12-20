@@ -14,7 +14,7 @@ set_option maxHeartbeats 8000000
 run_cmd liftCoreM do
   Realizations.Authoring.configureProject `meno
 
-#docs (Manual) menoDoc "Structural Geometrodynamics in Lean 4" :=
+#docs (Manual) menoDoc "Sector lattices, Siegel–Poisson duality, and graph cohomology" :=
 :::::::
 :::theorem "duality_and_zeta" (lean := "Meno.QuadraticAction.duality_real, Meno.QuadLatticeAction.duality, Meno.IncidenceGraph.cycle_harmonic_duality, Meno.QuadLatticeAction.meanEnergy_T_dual, Meno.meno_mellin, Meno.meno_zeta_functional_equation_real, Meno.riemannZeta_three_eq_meno_spectral_integral, Meno.QuadLatticeAction.completedZeta_functional_equation, Meno.IncidenceGraph.completedZeta_functional_equation, Headline.siegel_poisson_and_riemann_mellin")
 Full-generality non-diagonal Siegel–Poisson duality `Z(π² Q⁻¹) = √(det Q / πʳ) Z(Q)`
@@ -26,7 +26,7 @@ integral, while the general scaled duality yields completed lattice and graph
 zeta functional equations.
 :::
 
-:::theorem "davenport_heilbronn_zero" (lean := "Meno.exists_zero_of_newton, Meno.Epstein.Coercive.exists_zero, Meno.Engine.boxAcc_holds, Meno.Engine.exists_zero_of_acc, Meno.DH.exists_zero, Meno.theta112_completedZeta_eq, Meno.theta112_completedZeta_zero") (uses := "duality_and_zeta")
+:::theorem "davenport_heilbronn_zero" (lean := "Meno.exists_zero_of_newton, Meno.Epstein.Coercive.exists_zero, Meno.Engine.boxAcc_holds, Meno.Engine.exists_zero_of_acc, Meno.DH.exists_zero, Meno.theta112_completedZeta_eq, Meno.theta112_completedZeta_zero, Headline.davenport_heilbronn_zero") (uses := "duality_and_zeta")
 On the theta graph `θ(1, 1, 2)`, the harmonic carrier is the scaled
 discriminant-`−20` form `F(x, y) = 3x² − 2xy + 2y²` and its completed graph
 zeta equals `Γ(s) 5ˢ Z_F(s)` for `Re s > 1`. A kernel-checked fixed-point
@@ -36,7 +36,7 @@ and `|Im s − 23.0196| < 0.031`, inside the half-plane of absolute convergence
 where no Euler product can vanish.
 :::
 
-:::theorem "topology_matter_and_geometry" (lean := "Meno.IncidenceGraph.cycleBasis, Meno.IncidenceGraph.b1_eq, Meno.IncidenceGraph.exists_unimodular_relating, Meno.MatterSector.mass_pos, Meno.MatterSector.not_gradient, Meno.IncidenceGraph.pairing_sq_le_energy_mul_normSq, Meno.MatterSector.mass_systole, Meno.IncidenceGraph.dualNorm_combination_eq_iff, Meno.cycle_systole_equality, Meno.theta_mass_gt_systole")
+:::theorem "topology_matter_and_geometry" (lean := "Meno.IncidenceGraph.cycleBasis, Meno.IncidenceGraph.b1_eq, Meno.IncidenceGraph.exists_unimodular_relating, Meno.MatterSector.mass_pos, Meno.MatterSector.not_gradient, Meno.IncidenceGraph.pairing_sq_le_energy_mul_normSq, Meno.MatterSector.mass_systole, Meno.IncidenceGraph.dualNorm_combination_eq_iff, Meno.cycle_systole_equality, Meno.theta_mass_gt_systole, Headline.graph_harmonic_energy_and_systole")
 Every finite multigraph carries an intrinsic cycle lattice `H₁(G; ℤ)` of rank
 `b₁ = |E| − |V| + c` whose bases are unimodularly related, making harmonic
 energies, masses, and partition functions chart-invariant. Nonzero classes of

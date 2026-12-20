@@ -21,7 +21,7 @@ enters.
 * **The price** (`Decoder.recoveryCost_le`, `Decoder.recoveryCost_eq_iff`):
   the closed step's recovery cost is at most
   `log |σ S| + log |gauge|`, exact iff saturated; at resolution `q`
-  the gauge term is K2's, `(|E| − b₁) · log q`
+  the gauge term is `(|E| − b₁) · log q`
   (`Decoder.recoveryCost_le_resolution`).
 * **The strictness witness** (`cylinder_recoveryCost_lt`): single
   errors on the cylinder are not gauge-saturated; their price falls
@@ -210,7 +210,7 @@ theorem Decoder.recoveryCost_eq_iff (D : X.Decoder R) (S : Finset (G.E → R))
   · intro heq
     rw [heq, Nat.cast_mul]
 
-/-- **The price at resolution `q`**: the gauge term is K2's,
+/-- **The price at resolution `q`**: the gauge term is
 `(|E| − b₁) · log q`; the class term `b₁ · log q` never enters. -/
 theorem Decoder.recoveryCost_le_resolution {n : ℕ}
     (Bas : Module.Basis (Fin n) ℤ G.cycleLattice) (q : ℕ) [NeZero q]

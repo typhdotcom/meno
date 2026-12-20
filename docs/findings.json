@@ -1,5 +1,5 @@
 {
-  "digest": "c9fb17c3741e0ed735b5c09f1d91ae8cd52fac059f2b84dd7b7f9104f8c9f7ef",
+  "digest": "f244b3d104f3e8740f4db73852e433e1f99b75ee4e2445e7aefc80c5b0503d34",
   "findings": {
     "binding_and_sign": {
       "kind": "theorem",
@@ -58,6 +58,7 @@
     "davenport_heilbronn_zero": {
       "kind": "theorem",
       "evidence": {
+        "Headline.davenport_heilbronn_zero": "comparator/Solution.lean",
         "Meno.DH.exists_zero": "Meno/ZetaZeroCert.lean",
         "Meno.Engine.boxAcc_holds": "Meno/ZetaZeroEngine.lean",
         "Meno.Engine.exists_zero_of_acc": "Meno/ZetaZeroCert.lean",
@@ -131,6 +132,7 @@
     "topology_matter_and_geometry": {
       "kind": "theorem",
       "evidence": {
+        "Headline.graph_harmonic_energy_and_systole": "comparator/Solution.lean",
         "Meno.IncidenceGraph.b1_eq": "Meno/GraphHomology.lean",
         "Meno.IncidenceGraph.cycleBasis": "Meno/GraphHomology.lean",
         "Meno.IncidenceGraph.dualNorm_combination_eq_iff": "Meno/Systole.lean",

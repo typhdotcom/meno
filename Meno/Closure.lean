@@ -4,7 +4,7 @@ public import Meno.Symmetry
 
 /-! # Closure: when a coarse observation has a one-valued successor
 
-The first layer of the correction face (G10).
+First layer of 2-complex error correction.
 
 A step `r : W → W' → Prop` (deterministic or not) is **closed** over
 observations `π : W → O`, `π' : W' → O'` when the successor's
