@@ -1,5 +1,7 @@
 # Siegel–Poisson Duality, Lattice Zeta, and the Davenport–Heilbronn Zero
 
+This guide covers full-generality non-diagonal Siegel–Poisson duality (`Z(π² Q⁻¹) = √(det Q / πʳ) Z(Q)`), temperature T-duality, Riemann's functional equation and Apéry's integral, completed lattice and graph zeta functional equations, and the kernel-checked Davenport–Heilbronn zero of `θ(1, 1, 2)` past `Re s > 1.96`.
+
 ## Siegel–Poisson Duality and Lattice Zeta
 
 <!-- finding:duality_and_zeta -->

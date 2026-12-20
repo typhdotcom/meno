@@ -1,5 +1,7 @@
 # Topology, Matter, Systole Geometry, and Binding
 
+This guide covers intrinsic cycle homology `H₁(G; ℤ)` and cohomology `H¹(G; ℤ)` on finite multigraphs, chart-invariant harmonic matter sectors and the sharp systole inequality (`G1`), 2-complex spectral deletion, and the rank-two binding sign criterion (`G6`) contrasted with rank-three screening.
+
 ## Intrinsic Graph Homology, Matter, and the Systole Inequality (G1)
 
 <!-- finding:topology_matter_and_geometry -->

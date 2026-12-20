@@ -1,5 +1,7 @@
 # Error Correction, Erasure, and the Completion Dichotomy
 
+This guide covers error correction, decoding distance, memory and Landauer-style erasure bounds on 2-complexes (`G10`), and the six-way completion dichotomy (`meno_tfae`, `G7`) equating nontrivial cycle topology (`b₁ > 0`) with matter, spectral excess, energy variance, residue defect, and tower section cost.
+
 ## Closure, Decoding, Records, and Erasure (G10)
 
 <!-- finding:correction_and_erasure -->
