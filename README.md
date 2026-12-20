@@ -2,7 +2,7 @@
 
 A Lean 4 formalization of discrete **sector lattices with positive-definite quadratic actions**, graph cohomology and harmonic energies, Siegel–Poisson duality, lattice zeta functions (including a kernel-checked Davenport–Heilbronn zero of a graph zeta past the line of absolute convergence), cumulant/covariance coupling laws, equivariant-section obstructions, and 2-complex error correction and erasure bounds.
 
-The physical vocabulary ("gravity", "matter", "time", "uncertainty", "erasure") names formal structures inside this discrete model — covariance coupling defects, nonzero cohomology classes with variational mass, reverse-description section costs, Gibbs fluctuations, and conditional entropies of finite maps — not claims about physical law.
+The physical vocabulary ("gravity", "matter", "time", "uncertainty", "erasure") names formal structures inside this discrete model: covariance coupling defects, nonzero cohomology classes with variational mass, reverse-description section costs, Gibbs fluctuations, and conditional entropies of finite maps.
 
 ## Headline Results
 
