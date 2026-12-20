@@ -27,7 +27,6 @@ The four headline results below are restated in pure Mathlib without importing `
 
 - **Zero `sorry`, zero custom axioms:** Lean `v4.37.0-rc1`, Mathlib `v4.37.0-rc1`, built warning-free via `lake build --wfail`.
 - **Numerical evidence:** `scripts/threshold.py` estimates torus logical-entropy and ML-failure thresholds numerically (`L = 4…8`); it is empirical evidence only, not Lean proof (see [docs/correction-and-erasure.md](docs/correction-and-erasure.md)).
-- **Stored analysis:** `tasks.nu` optionally pins `droste` (gitignored under `deps/`) for `nu tasks.nu snapshot` and `nu tasks.nu project <edges|idioms|generality>` against a local Perkeep math service at `localhost:3180`.
 
 ## Repository Layout
 

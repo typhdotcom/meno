@@ -22,15 +22,11 @@
           pkgs.curl
           pkgs.uv
           pkgs.nushell
-          inputs.typh-perkeep.packages.${system}.default
           pkgs.elan
           pkgs.git
         ];
 
         shellHook = ''
-          export PERKEEP_STATE="''${XDG_STATE_HOME:-$HOME/.local/state}/perkeep-math"
-          export CAMLI_CONFIG_DIR="$PERKEEP_STATE/config"
-          export PK_SERVER=http://localhost:3180
           export ELAN_HOME="''${ELAN_HOME:-$HOME/.elan}"
           # Comparator looks up nanoda_bin on PATH. Elan has no proxy for it.
           if [ -f lean-toolchain ] && toolchain=$(lean --print-prefix); then
